@@ -1,0 +1,25 @@
+---
+// Tempah lawatan: pilih tarikh dan masa, mesej siap dihantar ke WhatsApp (tiada server).
+import site from '../site.config.mjs';
+interface Props { tajuk: string; ref?: string; url: string }
+const { tajuk, ref, url } = Astro.props;
+---
+<form class="lawatan" id="lawatan" data-wa={site.whatsapp} data-tajuk={tajuk} data-ref={ref ?? ''} data-url={url}>
+  <h3>📅 Tempah lawatan</h3>
+  <label>Nama<input name="nama" autocomplete="name" required></label>
+  <label>Tarikh<input type="date" name="tarikh" required></label>
+  <label>Masa<select name="masa">{['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'].map((m) => <option>{m}</option>)}</select></label>
+  <button type="submit" class="btn-wa">Hantar tempahan di WhatsApp</button>
+</form>
+<script is:inline>
+(function () {
+  var f = document.getElementById('lawatan'); if (!f) return;
+  var d = new Date(); d.setDate(d.getDate() + 1); f.tarikh.min = new Date().toISOString().slice(0, 10); f.tarikh.value = d.toISOString().slice(0, 10);
+  f.onsubmit = function (e) {
+    e.preventDefault(); var x = f.dataset;
+    var tgl = new Date(f.tarikh.value + 'T00:00').toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    var m = 'Salam, saya ' + f.nama.value + '. Saya nak datang tengok ' + x.tajuk + (x.ref ? ' (ref ' + x.ref + ')' : '') + ' pada ' + tgl + ', jam ' + f.masa.value + '. Boleh sahkan?\n' + x.url;
+    location.href = 'https://wa.me/' + x.wa + '?text=' + encodeURIComponent(m);
+  };
+})();
+</script>

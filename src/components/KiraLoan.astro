@@ -1,0 +1,56 @@
+---
+// Kalkulator pinjaman (kadar rata, cara bank kereta di Malaysia). JS kecil, inline, hanya di halaman kereta.
+import site from '../site.config.mjs';
+interface Props { harga: number; tajuk: string; tahun?: number; ref?: string; url: string }
+const { harga, tajuk, tahun, ref, url } = Astro.props;
+const dp0 = Math.round(harga * 0.1);
+---
+<section class="loan" id="kira-loan" data-harga={harga} data-tajuk={tajuk} data-tahun={tahun ?? ''} data-ref={ref ?? ''} data-url={url} data-wa={site.whatsapp}>
+  <h2>Kira bayaran bulanan</h2>
+  <div class="loan-grid">
+    <label>Deposit (RM)
+      <input type="number" name="dp" value={dp0} min="0" max={harga} step="1000" inputmode="numeric">
+      <span class="kecil" data-o="dpPct">10% daripada harga</span>
+    </label>
+    <label>Kadar faedah (% setahun, rata)
+      <input type="number" name="kadar" value="2.6" min="0" max="10" step="0.1" inputmode="decimal">
+    </label>
+    <fieldset><legend>Tempoh</legend>
+      <div class="pil">{[1, 3, 5, 7, 9].map((y) => <label><input type="radio" name="tahun" value={y} checked={y === 7}><span>{y} thn</span></label>)}</div>
+    </fieldset>
+    <fieldset><legend>NCD insurans</legend>
+      <div class="pil">{[0, 25, 30, 38.33, 45, 55].map((n) => <label><input type="radio" name="ncd" value={n} checked={n === 0}><span>{n}%</span></label>)}</div>
+    </fieldset>
+  </div>
+  <div class="loan-hasil">
+    <p class="loan-bulan">Anggaran <strong data-o="bulan">RM -</strong> sebulan</p>
+    <table class="spek">
+      <tr><th>Jumlah pinjaman</th><td data-o="pinjam"></td></tr>
+      <tr><th>Jumlah faedah</th><td data-o="faedah"></td></tr>
+      <tr><th>Jumlah dibayar</th><td data-o="jumlah"></td></tr>
+      <tr><th>Anggaran insurans setahun</th><td data-o="ins"></td></tr>
+    </table>
+    <p class="kecil">Anggaran sahaja. Kadar sebenar bergantung pada kelulusan bank. Insurans dianggar 1.5% daripada harga, tolak NCD.</p>
+    <a class="btn-wa" data-o="wa" href={`https://wa.me/${site.whatsapp}`} rel="nofollow">Hantar kiraan ini di WhatsApp</a>
+  </div>
+</section>
+<script is:inline>
+(function () {
+  var s = document.getElementById('kira-loan'); if (!s) return;
+  var d = s.dataset, harga = +d.harga, f = function (n) { return 'RM ' + Math.round(n).toLocaleString('en-MY'); };
+  var o = function (k) { return s.querySelector('[data-o="' + k + '"]'); };
+  function kira() {
+    var dp = Math.min(Math.max(+s.querySelector('[name=dp]').value || 0, 0), harga);
+    var r = +s.querySelector('[name=kadar]').value || 0;
+    var t = +(s.querySelector('[name=tahun]:checked') || {}).value || 7;
+    var ncd = +(s.querySelector('[name=ncd]:checked') || {}).value || 0;
+    var p = harga - dp, fa = p * r / 100 * t, j = p + fa, b = Math.ceil(j / (t * 12));
+    o('dpPct').textContent = Math.round(dp / harga * 100) + '% daripada harga';
+    o('bulan').textContent = f(b); o('pinjam').textContent = f(p); o('faedah').textContent = f(fa); o('jumlah').textContent = f(j); o('ins').textContent = f(harga * 0.015 * (1 - ncd / 100));
+    var m = 'Salam, saya berminat dengan ' + d.tajuk + (d.tahun ? ' (' + d.tahun + ')' : '') + (d.ref ? ', ref ' + d.ref : '') + '.\n' +
+      'Harga: ' + f(harga) + '\nDeposit: ' + f(dp) + '\nTempoh: ' + t + ' tahun\nAnggaran bulanan: ' + f(b) + '\n' + d.url;
+    o('wa').href = 'https://wa.me/' + d.wa + '?text=' + encodeURIComponent(m);
+  }
+  s.addEventListener('input', kira); kira();
+})();
+</script>

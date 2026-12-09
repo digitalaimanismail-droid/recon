@@ -2,8 +2,10 @@
 import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import KiraLoan from '../../components/KiraLoan.astro';
+import Lawatan from '../../components/Lawatan.astro';
 import site from '../../site.config.mjs';
-import { semuaKereta, namaModel, rm, km, labelStatus, waLink } from '../../lib/kereta';
+import { semuaKereta, namaModel, rm, km, labelStatus, waLink, bulanan, perks } from '../../lib/kereta';
 
 export async function getStaticPaths() {
   const list = await semuaKereta();
@@ -13,6 +15,7 @@ const { k } = Astro.props;
 const d = k.data;
 const { Content } = await render(k);
 const url = new URL(`/kereta/${k.id}/`, site.url).href;
+const gambarPenuh = await Promise.all(d.gambar.map(async (g) => ({ g, penuh: (await getImage({ src: g, width: 1200, format: 'webp', quality: 80 })).src })));
 const og = await getImage({ src: d.gambar[0], width: 1200, format: 'jpg', quality: 75 });
 const spek = [
   ['Model', namaModel(d.model)], ['Tahun dibuat', d.tahun], ['Tahun daftar', d.tahunDaftar],
@@ -38,16 +41,18 @@ const schema = {
     {d.contoh && <p class="nota">Ini data contoh. Ganti dengan kereta sebenar.</p>}
   </div>
   <div class="galeri" aria-label="Gambar">
-    {d.gambar.map((g, i) => (
-      <Image src={g} alt={`${d.tajuk} gambar ${i + 1}`} widths={[420, 640, 900]} sizes="(max-width: 640px) 80vw, 420px" format="webp" quality={72}
-        loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+    {gambarPenuh.map(({ g, penuh }, i) => (
+      <a href={penuh} target="_blank" rel="noopener" aria-label={`Buka gambar ${i + 1} saiz penuh`}><Image src={g} alt={`${d.tajuk} gambar ${i + 1}`} widths={[420, 640, 900]} sizes="(max-width: 640px) 80vw, 420px" format="webp" quality={72}
+        loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></a>
     ))}
   </div>
-  {d.gambar.length > 1 && <p class="wrap kecil">Leret ke tepi untuk {d.gambar.length} gambar.</p>}
+  {d.gambar.length > 1 && <p class="wrap kecil">Leret ke tepi untuk {d.gambar.length} gambar. Tekan gambar untuk saiz penuh.</p>}
   <div class="wrap dua">
     <div>
       <p class="harga besar">{rm(d.harga)}</p>
+      {d.harga && <p class="bulanan">Anggaran {rm(bulanan(d.harga))} sebulan · <a href="#kira-loan">Kira loan</a></p>}
       <table class="spek">{spek.map(([a, b]) => <tr><th>{a}</th><td>{b}</td></tr>)}</table>
+      {d.harga && d.status !== 'terjual' && <KiraLoan harga={d.harga} tajuk={d.tajuk} tahun={d.tahun} ref={d.ref} url={url} />}
       <div class="isi"><Content /></div>
       {d.youtube && (
         <a class="yt" href={`https://www.youtube.com/watch?v=${d.youtube}`} rel="nofollow">
@@ -58,7 +63,9 @@ const schema = {
     </div>
     <aside class="cta">
       <a class="btn-wa" href={waLink(teksWa)} rel="nofollow">WhatsApp tentang kereta ini</a>
-      <p class="kecil">Tanya harga, jadual lihat kereta atau pinjaman.</p>
+      <a class="btn-tel" href={`tel:+${site.whatsapp}`}>📞 Telefon 0{site.whatsapp.slice(2)}</a>
+      <ul class="perks-kecil">{perks.map((p) => <li>✅ {p}</li>)}<li>✅ Boleh datang tengok kereta</li></ul>
+      {d.status !== 'terjual' && <Lawatan tajuk={d.tajuk} ref={d.ref} url={url} />}
     </aside>
   </div>
   <a class="wa-lekat btn-wa" href={waLink(teksWa)} rel="nofollow">WhatsApp</a>

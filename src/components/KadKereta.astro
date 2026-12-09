@@ -1,19 +1,27 @@
 ---
 import { Image } from 'astro:assets';
-import { rm, km, labelStatus, type Kereta } from '../lib/kereta';
+import { rm, km, labelStatus, bulanan, namaModel, type Kereta } from '../lib/kereta';
 interface Props { k: Kereta; eager?: boolean }
 const { k, eager = false } = Astro.props;
 const d = k.data;
+const baru = (d.tahun ?? 0) >= 2024;
+const jenama = namaModel(d.model).split(' ')[0];
 ---
-<a class="kad" href={`/kereta/${k.id}/`}>
+<a class="kad" href={`/kereta/${k.id}/`}
+  data-cari={`${d.tajuk} ${namaModel(d.model)}`.toLowerCase()} data-jenama={jenama} data-model={d.model}
+  data-harga={d.harga ?? ''} data-tahun={d.tahun ?? ''} data-km={d.mileage ?? ''} data-keadaan={d.keadaan ?? ''}
+  data-tarikh={+d.tarikh} data-baru={baru ? 1 : 0}>
   <div class="kad-img">
     <Image src={d.gambar[0]} alt={d.tajuk} widths={[360, 600]} sizes="(max-width: 560px) 48vw, 300px" format="webp" quality={65}
       loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
     <span class={`lencana ${d.status}`}>{labelStatus[d.status]}</span>
+    {baru && <span class="lencana baru">BARU</span>}
   </div>
+  <div class="kad-waranti">🛡️ Waranti 8 tahun</div>
   <div class="kad-isi">
     <h3>{d.tajuk}</h3>
     <p class="harga">{rm(d.harga)}</p>
+    {d.harga && <p class="bln">± {rm(bulanan(d.harga))}/bulan</p>}
     <p class="meta">{[d.tahun, km(d.mileage), d.gred && `Gred ${d.gred}`].filter(Boolean).join(' · ')}</p>
   </div>
 </a>

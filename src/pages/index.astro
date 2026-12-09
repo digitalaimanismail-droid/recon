@@ -1,31 +1,95 @@
 ---
 import Base from '../layouts/Base.astro';
 import KadKereta from '../components/KadKereta.astro';
+import Tentang from '../components/Tentang.astro';
 import site from '../site.config.mjs';
-import { semuaKereta, waLink } from '../lib/kereta';
+import { semuaKereta, waLink, perks, namaModel } from '../lib/kereta';
 const kereta = await semuaKereta();
 const kiraan = (slug: string) => kereta.filter((k) => k.data.model === slug && k.data.status !== 'terjual').length;
+const jenama = [...new Set(kereta.map((k) => namaModel(k.data.model).split(' ')[0]))].sort();
+const modelAda = site.model.filter((m) => kiraan(m.slug) > 0);
+const keadaan = [...new Set(kereta.map((k) => k.data.keadaan).filter(Boolean))].sort();
 ---
 <Base title={site.tagline}>
   <section class="hero">
     <div class="wrap">
       <h1>Kereta recon pilihan di {site.lokasi}</h1>
-      <p>{kereta.filter((k) => k.data.status === 'ada').length} kereta sedia untuk dilihat. Semak gambar, mileage dan gred, kemudian tanya terus melalui WhatsApp.</p>
+      <p class="hero-waranti">Waranti 8 tahun, mileage tanpa had untuk setiap kereta</p>
+      <ul class="perks">{perks.slice(1).map((p) => <li>✓ {p}</li>)}</ul>
       <a class="btn-wa" href={waLink('Salam, saya nak tanya pasal stok kereta recon.')} rel="nofollow">Tanya stok di WhatsApp</a>
     </div>
   </section>
 
-  <section id="model" class="wrap">
-    <h2>Cari ikut model</h2>
-    <ul class="chips">
-      {site.model.filter((m) => kiraan(m.slug) > 0).map((m) => <li><a href={`/model/${m.slug}/`}>{m.nama} <span>{kiraan(m.slug)}</span></a></li>)}
-    </ul>
-  </section>
-
   <section id="stok" class="wrap">
     <h2>Stok terkini</h2>
-    {kereta.length === 0
-      ? <p>Stok sedang dikemas kini. <a href={waLink('Salam, ada stok apa sekarang?')} rel="nofollow">Tanya di WhatsApp</a>.</p>
-      : <div class="grid">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>}
+    <form class="alat" id="penapis" onsubmit="return false" role="search">
+      <input type="search" name="q" placeholder="Cari model, cth Vellfire, Type R" aria-label="Cari model">
+      <select name="susun" aria-label="Susun">
+        <option value="baru">Terbaru</option><option value="murah">Harga: rendah ke tinggi</option>
+        <option value="mahal">Harga: tinggi ke rendah</option><option value="km">Mileage paling rendah</option>
+      </select>
+      <button type="button" class="btn-penapis" aria-expanded="false" aria-controls="panel-penapis">⚙ Penapis</button>
+      <div class="chips cepat">{modelAda.map((m) => <button type="button" data-m={m.slug}>{m.nama} <span>{kiraan(m.slug)}</span></button>)}</div>
+      <div class="panel" id="panel-penapis" hidden>
+        <label>Jenama<select name="jenama"><option value="">Semua</option>{jenama.map((j) => <option>{j}</option>)}</select></label>
+        <label>Model<select name="model"><option value="">Semua</option>{modelAda.map((m) => <option value={m.slug}>{m.nama}</option>)}</select></label>
+        <label>Harga min (RM)<input type="number" name="hmin" inputmode="numeric" placeholder="cth 100000"></label>
+        <label>Harga maks (RM)<input type="number" name="hmax" inputmode="numeric" placeholder="cth 300000"></label>
+        <label>Tahun min<input type="number" name="tmin" inputmode="numeric" placeholder="cth 2020"></label>
+        <label>Tahun maks<input type="number" name="tmax" inputmode="numeric" placeholder="cth 2025"></label>
+        <label>Mileage maks (km)<input type="number" name="kmax" inputmode="numeric" placeholder="cth 60000"></label>
+        <label>Keadaan<select name="keadaan"><option value="">Semua</option>{keadaan.map((c) => <option>{c}</option>)}</select></label>
+      </div>
+      <p class="kiraan"><span id="kira">Semua {kereta.length} kereta</span> <button type="reset" class="padam" hidden>✕ Kosongkan</button></p>
+    </form>
+    <div class="grid" id="senarai">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>
+    <p id="kosong" hidden>Tiada kereta yang sepadan. <a href={waLink('Salam, saya cari kereta recon. Boleh bantu carikan?')} rel="nofollow">Minta kami carikan di WhatsApp</a>.</p>
   </section>
+  <Tentang />
 </Base>
+<script is:inline>
+(function () {
+  var f = document.getElementById('penapis'), g = document.getElementById('senarai'); if (!f || !g) return;
+  var kad = [].slice.call(g.children), jum = kad.length, btn = f.querySelector('.btn-penapis'), panel = document.getElementById('panel-penapis');
+  btn.onclick = function () { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', !panel.hidden); };
+  f.querySelectorAll('.cepat button').forEach(function (b) {
+    b.onclick = function () { f.model.value = f.model.value === b.dataset.m ? '' : b.dataset.m; jalan(); };
+  });
+  function n(x) { return x === '' || x == null ? null : +x; }
+  function jalan() {
+    var q = f.q.value.trim().toLowerCase(), v = {}, ada = false;
+    ['jenama','model','hmin','hmax','tmin','tmax','kmax','keadaan'].forEach(function (k) { v[k] = f[k].value; if (v[k]) ada = true; });
+    var tunjuk = kad.filter(function (c) {
+      var d = c.dataset, h = n(d.harga), t = n(d.tahun), km = n(d.km);
+      if (q && q.split(/\s+/).some(function (w) { return d.cari.indexOf(w) < 0; })) return false;
+      if (v.jenama && d.jenama !== v.jenama) return false;
+      if (v.model && d.model !== v.model) return false;
+      if (v.hmin && (h == null || h < +v.hmin)) return false;
+      if (v.hmax && (h == null || h > +v.hmax)) return false;
+      if (v.tmin && (t == null || t < +v.tmin)) return false;
+      if (v.tmax && (t == null || t > +v.tmax)) return false;
+      if (v.kmax && (km == null || km > +v.kmax)) return false;
+      if (v.keadaan && d.keadaan !== v.keadaan) return false;
+      return true;
+    });
+    var s = f.susun.value, big = 1e12;
+    tunjuk.sort(function (a, b) {
+      var A = a.dataset, B = b.dataset;
+      if (s === 'murah') return (n(A.harga) ?? big) - (n(B.harga) ?? big);
+      if (s === 'mahal') return (n(B.harga) ?? 0) - (n(A.harga) ?? 0);
+      if (s === 'km') return (n(A.km) ?? big) - (n(B.km) ?? big);
+      return (B.baru - A.baru) || (B.tarikh - A.tarikh);
+    });
+    kad.forEach(function (c) { c.hidden = true; });
+    tunjuk.forEach(function (c) { c.hidden = false; g.appendChild(c); });
+    f.querySelectorAll('.cepat button').forEach(function (b) { b.classList.toggle('aktif', b.dataset.m === v.model); });
+    document.getElementById('kira').textContent = tunjuk.length === jum ? 'Semua ' + jum + ' kereta' : tunjuk.length + ' daripada ' + jum + ' kereta';
+    document.getElementById('kosong').hidden = tunjuk.length > 0;
+    f.querySelector('.padam').hidden = !(ada || q);
+  }
+  f.addEventListener('input', jalan); f.addEventListener('change', jalan);
+  f.addEventListener('reset', function () { setTimeout(jalan, 0); });
+  var p = new URLSearchParams(location.search); if (p.get('model')) { f.model.value = p.get('model'); }
+  jalan();
+})();
+</script>

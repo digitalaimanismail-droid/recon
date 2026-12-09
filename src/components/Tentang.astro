@@ -1,0 +1,20 @@
+---
+import site from '../site.config.mjs';
+import { waLink } from '../lib/kereta';
+const tel = '0' + site.whatsapp.slice(2);
+---
+<section id="tentang" class="tentang">
+  <div class="wrap tentang-in">
+    <div>
+      <h2>{site.syarikat ?? site.name}</h2>
+      <p>Pengedar kereta recon dan terpakai di {site.lokasi}. Loan penuh boleh diuruskan, deposit rendah dan harga telus, untuk pembeli di seluruh Semenanjung.</p>
+      <p>📍 {site.alamat || site.lokasi}</p>
+      <p>📞 <a href={`tel:+${site.whatsapp}`}>{tel}</a></p>
+      <p>💬 <a href={waLink('Salam, saya nak tanya pasal stok kereta.')} rel="nofollow">WhatsApp kami</a></p>
+    </div>
+    {site.mapsUrl && (
+      <iframe class="peta" title="Lokasi kedai" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src={site.mapsUrl.replace('https://maps.google.com/?', 'https://maps.google.com/maps?') + '&output=embed'}></iframe>
+    )}
+  </div>
+</section>

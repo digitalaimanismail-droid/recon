@@ -14,6 +14,14 @@ export const rm = (n?: number) => (n ? 'RM ' + n.toLocaleString('en-MY') : 'Tany
 export const km = (n?: number) => (n ? n.toLocaleString('en-MY') + ' km' : '');
 export const labelStatus = { ada: 'Ada stok', tempah: 'Sudah ditempah', terjual: 'Terjual' } as const;
 
+export const perks = ['Waranti 8 tahun, mileage tanpa had', 'Deposit rendah', 'Loan penuh boleh diuruskan', 'Penghantaran seluruh Malaysia'];
+
 export function waLink(teks: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(teks)}`;
 }
+
+// Anggaran bulanan sama seperti kalkulator: deposit 10%, 2.6% rata, 7 tahun (sama seperti web lama).
+export const bulanan = (harga: number, dp = 0.1, kadar = 2.6, tahun = 7) => {
+  const p = harga * (1 - dp);
+  return Math.ceil((p + p * kadar / 100 * tahun) / (tahun * 12));
+};
