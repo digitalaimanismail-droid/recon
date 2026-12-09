@@ -25,3 +25,10 @@ export const bulanan = (harga: number, dp = 0.1, kadar = 2.6, tahun = 7) => {
   const p = harga * (1 - dp);
   return Math.ceil((p + p * kadar / 100 * tahun) / (tahun * 12));
 };
+
+// Semua butang hubungi pergi ke borang (lead berkualiti), bukan terus ke WhatsApp.
+export function hubungi(o: { kereta?: string; model?: string; tujuan?: string } = {}) {
+  const q = new URLSearchParams(Object.entries(o).filter(([, v]) => v) as [string, string][]).toString();
+  return '/hubungi/' + (q ? '?' + q : '') + '#borang';
+}
+export const semakLoan = (kereta?: string) => '/semak-loan/' + (kereta ? '?kereta=' + encodeURIComponent(kereta) : '') + '#borang';

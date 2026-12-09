@@ -1,8 +1,8 @@
 ---
 // Kalkulator pinjaman (kadar rata, cara bank kereta di Malaysia). JS kecil, inline, hanya di halaman kereta.
 import site from '../site.config.mjs';
-interface Props { harga: number; tajuk: string; tahun?: number; ref?: string; url: string }
-const { harga, tajuk, tahun, ref, url } = Astro.props;
+interface Props { harga: number; tajuk: string; tahun?: number; ref?: string; url: string; id: string }
+const { harga, tajuk, tahun, ref, url, id } = Astro.props;
 const dp0 = Math.round(harga * 0.1);
 ---
 <section class="loan" id="kira-loan" data-harga={harga} data-tajuk={tajuk} data-tahun={tahun ?? ''} data-ref={ref ?? ''} data-url={url} data-wa={site.whatsapp}>
@@ -31,7 +31,7 @@ const dp0 = Math.round(harga * 0.1);
       <tr><th>Anggaran insurans setahun</th><td data-o="ins"></td></tr>
     </table>
     <p class="kecil">Anggaran sahaja. Kadar sebenar bergantung pada kelulusan bank. Insurans dianggar 1.5% daripada harga, tolak NCD.</p>
-    <a class="btn-wa" data-o="wa" href={`https://wa.me/${site.whatsapp}`} rel="nofollow">Hantar kiraan ini di WhatsApp</a>
+    <a class="btn-emas" href={`/semak-loan/?kereta=${id}#borang`}>Semak kelayakan untuk kereta ini</a>
   </div>
 </section>
 <script is:inline>
@@ -47,9 +47,6 @@ const dp0 = Math.round(harga * 0.1);
     var p = harga - dp, fa = p * r / 100 * t, j = p + fa, b = Math.ceil(j / (t * 12));
     o('dpPct').textContent = Math.round(dp / harga * 100) + '% daripada harga';
     o('bulan').textContent = f(b); o('pinjam').textContent = f(p); o('faedah').textContent = f(fa); o('jumlah').textContent = f(j); o('ins').textContent = f(harga * 0.015 * (1 - ncd / 100));
-    var m = 'Salam Iqbal, saya berminat dengan ' + d.tajuk + (d.tahun ? ' (' + d.tahun + ')' : '') + (d.ref ? ', ref ' + d.ref : '') + '.\n' +
-      'Harga: ' + f(harga) + '\nDeposit: ' + f(dp) + '\nTempoh: ' + t + ' tahun\nAnggaran bulanan: ' + f(b) + '\n' + d.url;
-    o('wa').href = 'https://wa.me/' + d.wa + '?text=' + encodeURIComponent(m);
   }
   s.addEventListener('input', kira); kira();
 })();

@@ -1,6 +1,6 @@
 ---
 import site from '../site.config.mjs';
-import { waLink } from '../lib/kereta';
+import { hubungi } from '../lib/kereta';
 const tel = '0' + site.whatsapp.slice(2);
 ---
 <section id="tentang" class="tentang">
@@ -10,9 +10,8 @@ const tel = '0' + site.whatsapp.slice(2);
       <h2>Datang tengok sendiri. Minta jumpa {site.ejen}.</h2>
       <p>{site.ejen} ialah ejen jualan untuk <strong>{site.syarikat}</strong>, showroom kereta recon dan terpakai di {site.lokasi}. WhatsApp dulu supaya kereta yang anda minat disediakan untuk dilihat dan dipandu uji.</p>
       <p>📍 Showroom {site.syarikat}, {site.alamat || site.lokasi}</p>
-      <p>📞 <a href={`tel:+${site.whatsapp}`}>{tel}</a></p>
       <div class="hero-cta">
-        <a class="btn-wa" href={waLink('Salam Iqbal, saya nak datang showroom. Bila masa yang sesuai?')} rel="nofollow">Tempah masa lawatan</a>
+        <a class="btn-emas" href={hubungi({ tujuan: 'lawatan' })}>Tempah masa lawatan</a>
         {site.mapsUrl && <a class="btn-garis" style="color:#fff;border-color:rgba(255,255,255,.4)" href={site.mapsUrl} rel="nofollow">Buka Google Maps</a>}
       </div>
     </div>

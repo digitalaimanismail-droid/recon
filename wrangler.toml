@@ -1,0 +1,8 @@
+name = "iqbal-recon"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "iqbal-recon-leads"
+database_id = "02c523d0-0f97-4b1c-8c56-087f6df2ae1d"

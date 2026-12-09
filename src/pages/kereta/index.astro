@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stok from '../../components/Stok.astro';
+import site from '../../site.config.mjs';
+import { semuaKereta } from '../../lib/kereta';
+const ada = (await semuaKereta()).filter((k) => k.data.status === 'ada').length;
+---
+<Base title={`Senarai kereta recon di ${site.lokasi}`} description={`Senarai ${ada} kereta recon premium yang ada stok di ${site.lokasi}: harga, anggaran bulanan, gred lelong dan mileage. Cari dan tapis ikut model, harga dan tahun.`}>
+  <header class="artikel-kepala halaman-kepala">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> › Senarai Kereta</p>
+      <p class="kening">Senarai kereta</p>
+      <h1>Kereta recon premium di {site.lokasi}</h1>
+      <p class="hero-sub">{ada} kereta sedia ada. Harga, anggaran bulanan, gred lelong dan mileage dipaparkan untuk setiap kereta.</p>
+    </div>
+  </header>
+  <section class="seksyen" id="stok"><div class="wrap"><Stok /></div></section>
+</Base>

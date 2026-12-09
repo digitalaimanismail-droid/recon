@@ -2,11 +2,11 @@
 import site from '../site.config.mjs';
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
-import { waLink } from '../lib/kereta';
+import { hubungi, semakLoan } from '../lib/kereta';
 import { getCollection } from 'astro:content';
 const panduanKaki = (await getCollection('artikel')).filter((a) => !a.data.draf).sort((a, b) => a.data.susunan - b.data.susunan);
 
-interface Props { title: string; description?: string; noindex?: boolean; image?: string; schema?: object[]; teksWa?: string }
+interface Props { title: string; description?: string; noindex?: boolean; image?: string; schema?: object[]; teksWa?: string; kereta?: string }
 const { title, description = site.description, noindex = false, image, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const fullTitle = Astro.url.pathname === '/' ? `${site.name}: ${site.tagline}` : `${title} | ${site.name}`;
@@ -43,20 +43,23 @@ const kedai = {
   <header class="top" id="atas">
     <div class="wrap top-in">
       <a href="/" class="logo" aria-label={site.name}><b>IQBAL <span>RECON</span></b><small>Kereta recon premium · Alor Setar</small></a>
-      <nav class="nav">
-        <a href="/#stok">Stok</a>
-        <a href="/panduan/">Panduan</a>
-        <a href="/#semak-loan">Semak loan</a>
-        <a href="/#tentang">Showroom</a>
-        <a class="btn-wa sm" href={waLink('Salam Iqbal, saya nak tanya pasal stok kereta recon.')} rel="nofollow">WhatsApp</a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
+        <a href="/kereta/" aria-current={Astro.url.pathname.startsWith('/kereta/') ? 'page' : undefined}>Senarai Kereta</a>
+        <a href="/panduan/" aria-current={Astro.url.pathname.startsWith('/panduan/') ? 'page' : undefined}>Panduan</a>
+        <a href="/semak-loan/" aria-current={Astro.url.pathname.startsWith('/semak-loan/') ? 'page' : undefined}>Semak Kelayakan Loan</a>
+        <a class="btn-wa sm" href="/hubungi/">Hubungi Kami</a>
       </nav>
+      <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-telefon" aria-label="Buka menu">☰</button>
     </div>
   </header>
+  <nav class="menu-telefon" id="menu-telefon" hidden aria-label="Menu">
+    <a href="/">Home</a><a href="/kereta/">Senarai Kereta</a><a href="/panduan/">Panduan</a><a href="/semak-loan/">Semak Kelayakan Loan</a><a href="/hubungi/">Hubungi Kami</a>
+  </nav>
   <main><slot /></main>
   <nav class="bar-bawah" aria-label="Hubungi">
-    <a href={`tel:+${site.whatsapp}`}>Telefon</a>
-    <a href="/#semak-loan">Semak loan</a>
-    <a class="wa" href={waLink(Astro.props.teksWa ?? 'Salam Iqbal, saya nak tanya pasal stok kereta recon.')} rel="nofollow">WhatsApp Iqbal</a>
+    <a href={semakLoan(Astro.props.kereta)}>Semak loan</a>
+    <a class="wa" href={hubungi({ kereta: Astro.props.kereta })}>Hubungi Iqbal</a>
   </nav>
   <footer class="foot">
     <div class="wrap">
@@ -76,10 +79,10 @@ const kedai = {
         <div>
           <h4>Hubungi</h4>
           <ul>
-            <li><a href={waLink('Salam Iqbal, saya nak tanya pasal stok kereta recon.')} rel="nofollow">WhatsApp 0{site.whatsapp.slice(2)}</a></li>
-            <li><a href={`tel:+${site.whatsapp}`}>Telefon 0{site.whatsapp.slice(2)}</a></li>
+            <li><a href="/hubungi/">Hubungi Kami</a></li>
+            <li><a href="/semak-loan/">Semak Kelayakan Loan</a></li>
+            <li><a href={hubungi({ tujuan: 'lawatan' })}>Tempah lawatan showroom</a></li>
             {site.mapsUrl && <li><a href={site.mapsUrl} rel="nofollow">Arah ke showroom (Google Maps)</a></li>}
-            {site.alamat && <li>{site.alamat}</li>}
           </ul>
         </div>
       </div>
@@ -90,6 +93,8 @@ const kedai = {
   (function () {
     var t = document.getElementById('atas');
     addEventListener('scroll', function () { t.classList.toggle('skrol', scrollY > 10); }, { passive: true });
+    var m = document.querySelector('.btn-menu'), mt = document.getElementById('menu-telefon');
+    if (m) m.onclick = function () { mt.hidden = !mt.hidden; m.setAttribute('aria-expanded', !mt.hidden); m.textContent = mt.hidden ? '☰' : '✕'; };
     var el = document.querySelectorAll('.naik');
     if (!('IntersectionObserver' in window)) { el.forEach(function (e) { e.classList.add('nampak'); }); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('nampak'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });

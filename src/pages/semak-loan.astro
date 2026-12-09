@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import BorangLead from '../components/BorangLead.astro';
+import site from '../site.config.mjs';
+---
+<Base title="Semak Kelayakan Loan Kereta Recon" description={`Semak kelayakan loan kereta recon dengan ${site.ejen}, ${site.syarikat}. Isi gaji, komitmen dan deposit, kami semak dengan bank tanpa caj.`}>
+  <header class="artikel-kepala halaman-kepala">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> › Semak Kelayakan Loan</p>
+      <p class="kening">Semak kelayakan loan</p>
+      <h1>Tahu bajet sebenar sebelum pilih kereta</h1>
+      <p class="hero-sub">Isi maklumat pendapatan dan komitmen. Iqbal semak dengan bank dan beritahu anggaran kelulusan. Tiada caj, tiada komitmen.</p>
+    </div>
+  </header>
+  <section class="seksyen">
+    <div class="wrap dua-hubungi">
+      <div class="kad-borang" id="borang"><h2>Borang semakan loan</h2><BorangLead jenis="loan" /></div>
+      <aside class="info-hubungi">
+        <div class="kotak">
+          <h3>Kenapa semak dulu?</h3>
+          <ul class="senarai-langkah">
+            <li>Anda tahu had bulanan yang bank mungkin luluskan.</li>
+            <li>Elak bayar deposit untuk kereta yang loannya tidak lulus.</li>
+            <li>Iqbal boleh cadangkan kereta yang sesuai dengan bajet.</li>
+          </ul>
+        </div>
+        <div class="kotak">
+          <h3>Sediakan dokumen ini</h3>
+          <ul class="senarai-langkah">
+            <li>Salinan kad pengenalan.</li>
+            <li>Slip gaji 3 bulan terkini.</li>
+            <li>Penyata bank 3 bulan terkini.</li>
+            <li>Penyata KWSP atau e-BE (jika diminta bank).</li>
+          </ul>
+          <p class="kecil">Dokumen sebenar bergantung pada bank. Iqbal akan sahkan senarainya.</p>
+        </div>
+        <a class="kad-panduan" href="/panduan/panduan-beli-kereta-recon/"><div><small>Panduan pembeli</small><h3>Beli kereta recon kali pertama? Baca panduan ini dulu</h3></div></a>
+      </aside>
+    </div>
+  </section>
+</Base>

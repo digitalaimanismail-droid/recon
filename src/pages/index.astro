@@ -2,21 +2,16 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import KadKereta from '../components/KadKereta.astro';
+import Stok from '../components/Stok.astro';
 import Tentang from '../components/Tentang.astro';
 import Proses from '../components/Proses.astro';
-import SemakLoan from '../components/SemakLoan.astro';
 import Faq from '../components/Faq.astro';
 import site from '../site.config.mjs';
-import { semuaKereta, waLink, namaModel, bulanan, rm } from '../lib/kereta';
+import { semuaKereta, bulanan, rm, hubungi, semakLoan } from '../lib/kereta';
 import { faqKedai } from '../lib/faq';
 const panduan = (await getCollection('artikel')).filter((a) => !a.data.draf).sort((a, b) => a.data.susunan - b.data.susunan);
 const kereta = await semuaKereta();
 const ada = kereta.filter((k) => k.data.status === 'ada');
-const kiraan = (slug: string) => kereta.filter((k) => k.data.model === slug && k.data.status !== 'terjual').length;
-const jenama = [...new Set(kereta.map((k) => namaModel(k.data.model).split(' ')[0]))].sort();
-const modelAda = site.model.filter((m) => kiraan(m.slug) > 0);
-const keadaan = [...new Set(kereta.map((k) => k.data.keadaan).filter(Boolean))].sort();
 const pameran = [...ada].sort((x, y) => (y.data.harga ?? 0) - (x.data.harga ?? 0)).slice(0, 6);
 const hargaMin = Math.min(...ada.map((k) => k.data.harga ?? Infinity));
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -31,7 +26,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
         <p class="hero-sub">Vellfire, Civic Type R FL5, Mercedes dan Porsche, gred lelong 4.5 hingga 5. Setiap kereta datang dengan waranti 8 tahun, dan loan penuh diuruskan untuk anda.</p>
         <div class="hero-cta">
           <a class="btn-emas besar" href="#stok">Lihat {ada.length} kereta sedia ada</a>
-          <a class="btn-garis besar" href={waLink('Salam Iqbal, saya nak tanya pasal stok kereta recon.')} rel="nofollow">WhatsApp Iqbal</a>
+          <a class="btn-garis besar" href={hubungi()}>Hubungi Iqbal</a>
         </div>
         <ul class="statistik">
           <li><strong>{ada.length}</strong><span>kereta sedia</span></li>
@@ -73,28 +68,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
         <div><p class="kening">Stok terkini</p><h2>Pilih kereta anda</h2></div>
         <p>Harga dan anggaran bulanan dipaparkan terang. Tekan kereta untuk semua gambar, spesifikasi dan kalkulator loan.</p>
       </div>
-      <form class="alat" id="penapis" onsubmit="return false" role="search">
-        <input type="search" name="q" placeholder="Cari model, cth Vellfire, Type R" aria-label="Cari model">
-        <select name="susun" aria-label="Susun">
-          <option value="baru">Terbaru</option><option value="murah">Harga: rendah ke tinggi</option>
-          <option value="mahal">Harga: tinggi ke rendah</option><option value="km">Mileage paling rendah</option>
-        </select>
-        <button type="button" class="btn-penapis" aria-expanded="false" aria-controls="panel-penapis">⚙ Penapis</button>
-        <div class="chips cepat">{modelAda.map((m) => <button type="button" data-m={m.slug}>{m.nama} <span>{kiraan(m.slug)}</span></button>)}</div>
-        <div class="panel" id="panel-penapis" hidden>
-          <label>Jenama<select name="jenama"><option value="">Semua</option>{jenama.map((j) => <option>{j}</option>)}</select></label>
-          <label>Model<select name="model"><option value="">Semua</option>{modelAda.map((m) => <option value={m.slug}>{m.nama}</option>)}</select></label>
-          <label>Harga min (RM)<input type="number" name="hmin" inputmode="numeric" placeholder="cth 100000"></label>
-          <label>Harga maks (RM)<input type="number" name="hmax" inputmode="numeric" placeholder="cth 300000"></label>
-          <label>Tahun min<input type="number" name="tmin" inputmode="numeric" placeholder="cth 2020"></label>
-          <label>Tahun maks<input type="number" name="tmax" inputmode="numeric" placeholder="cth 2025"></label>
-          <label>Mileage maks (km)<input type="number" name="kmax" inputmode="numeric" placeholder="cth 60000"></label>
-          <label>Keadaan<select name="keadaan"><option value="">Semua</option>{keadaan.map((c) => <option>{c}</option>)}</select></label>
-        </div>
-        <p class="kiraan"><span id="kira">Semua {kereta.length} kereta</span> <button type="reset" class="padam" hidden>✕ Kosongkan</button></p>
-      </form>
-      <div class="grid" id="senarai">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>
-      <p id="kosong" hidden>Tiada kereta yang sepadan. <a href={waLink('Salam Iqbal, saya cari kereta recon. Boleh bantu carikan?')} rel="nofollow">Minta kami carikan di WhatsApp</a>.</p>
+      <Stok />
     </div>
   </section>
 
@@ -120,57 +94,16 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
   <section class="seksyen">
     <div class="wrap">
       <div class="naik"><Proses /></div>
-      <SemakLoan />
+      <div class="banner-loan naik">
+        <div><p class="kening">Semak kelayakan loan</p><h2>Tahu bajet sebenar sebelum pilih kereta</h2><p>Isi gaji, komitmen dan deposit. Iqbal semak dengan bank, tiada caj.</p></div>
+        <a class="btn-emas besar" href={semakLoan()}>Semak kelayakan loan</a>
+      </div>
       <div class="naik"><Faq senarai={faqKedai} /></div>
     </div>
   </section>
   <Tentang />
 </Base>
 <script is:inline>
-(function () {
-  var f = document.getElementById('penapis'), g = document.getElementById('senarai'); if (!f || !g) return;
-  var kad = [].slice.call(g.children), jum = kad.length, btn = f.querySelector('.btn-penapis'), panel = document.getElementById('panel-penapis');
-  btn.onclick = function () { panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', !panel.hidden); };
-  f.querySelectorAll('.cepat button').forEach(function (b) {
-    b.onclick = function () { f.model.value = f.model.value === b.dataset.m ? '' : b.dataset.m; jalan(); };
-  });
-  function n(x) { return x === '' || x == null ? null : +x; }
-  function jalan() {
-    var q = f.q.value.trim().toLowerCase(), v = {}, ada = false;
-    ['jenama','model','hmin','hmax','tmin','tmax','kmax','keadaan'].forEach(function (k) { v[k] = f[k].value; if (v[k]) ada = true; });
-    var tunjuk = kad.filter(function (c) {
-      var d = c.dataset, h = n(d.harga), t = n(d.tahun), km = n(d.km);
-      if (q && q.split(/\s+/).some(function (w) { return d.cari.indexOf(w) < 0; })) return false;
-      if (v.jenama && d.jenama !== v.jenama) return false;
-      if (v.model && d.model !== v.model) return false;
-      if (v.hmin && (h == null || h < +v.hmin)) return false;
-      if (v.hmax && (h == null || h > +v.hmax)) return false;
-      if (v.tmin && (t == null || t < +v.tmin)) return false;
-      if (v.tmax && (t == null || t > +v.tmax)) return false;
-      if (v.kmax && (km == null || km > +v.kmax)) return false;
-      if (v.keadaan && d.keadaan !== v.keadaan) return false;
-      return true;
-    });
-    var s = f.susun.value, big = 1e12;
-    tunjuk.sort(function (a, b) {
-      var A = a.dataset, B = b.dataset;
-      if (s === 'murah') return (n(A.harga) ?? big) - (n(B.harga) ?? big);
-      if (s === 'mahal') return (n(B.harga) ?? 0) - (n(A.harga) ?? 0);
-      if (s === 'km') return (n(A.km) ?? big) - (n(B.km) ?? big);
-      return (B.baru - A.baru) || (B.tarikh - A.tarikh);
-    });
-    kad.forEach(function (c) { c.hidden = true; });
-    tunjuk.forEach(function (c) { c.hidden = false; g.appendChild(c); });
-    f.querySelectorAll('.cepat button').forEach(function (b) { b.classList.toggle('aktif', b.dataset.m === v.model); });
-    document.getElementById('kira').textContent = tunjuk.length === jum ? 'Semua ' + jum + ' kereta' : tunjuk.length + ' daripada ' + jum + ' kereta';
-    document.getElementById('kosong').hidden = tunjuk.length > 0;
-    f.querySelector('.padam').hidden = !(ada || q);
-  }
-  f.addEventListener('input', jalan); f.addEventListener('change', jalan);
-  f.addEventListener('reset', function () { setTimeout(jalan, 0); });
-  var p = new URLSearchParams(location.search); if (p.get('model')) { f.model.value = p.get('model'); }
-  jalan();
-})();
 (function () {
   var t = document.getElementById('pameran'); if (!t) return;
   document.querySelectorAll('.pameran-nav button').forEach(function (b) {

@@ -1,0 +1,95 @@
+---
+// Borang lead: wajib diisi sebelum WhatsApp dibuka. Lead disimpan ke D1 melalui /api/lead (functions/api/lead.js).
+import site from '../site.config.mjs';
+import { semuaKereta, namaModel } from '../lib/kereta';
+interface Props { jenis?: 'hubungi' | 'loan' }
+const { jenis = 'hubungi' } = Astro.props;
+const stok = (await semuaKereta()).filter((k) => k.data.status !== 'terjual');
+const negeri = ['Kedah', 'Perlis', 'Pulau Pinang', 'Perak', 'Selangor', 'Kuala Lumpur', 'Putrajaya', 'Negeri Sembilan', 'Melaka', 'Johor', 'Pahang', 'Terengganu', 'Kelantan', 'Sabah', 'Sarawak', 'Labuan'];
+---
+<form class="borang" id="borang-lead" data-wa={site.whatsapp} data-jenis={jenis} novalidate>
+  <input type="text" name="laman" tabindex="-1" autocomplete="off" class="madu" aria-hidden="true">
+  <div class="borang-grid">
+    <label>Nama penuh *<input name="nama" autocomplete="name" required minlength="2"></label>
+    <label>No. telefon (WhatsApp) *<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="cth 012 345 6789" required></label>
+    <label class="penuh">Kereta yang diminati *
+      <select name="kereta" required>
+        <option value="">Pilih kereta</option>
+        <optgroup label="Stok sekarang">
+          {stok.map((k) => <option value={`${k.data.tajuk}${k.data.tahun ? ' ' + k.data.tahun : ''}${k.data.ref ? ', ref ' + k.data.ref : ''}`} data-id={k.id} data-model={k.data.model}>{k.data.tajuk} {k.data.tahun}{k.data.harga ? ` · RM${(k.data.harga / 1000).toFixed(0)}k` : ''}</option>)}
+        </optgroup>
+        <optgroup label="Tiada dalam stok? Kami carikan">
+          {site.model.map((m) => <option value={`Carikan ${m.nama}`} data-model={m.slug}>Carikan {m.nama}</option>)}
+          <option value="Belum pasti">Belum pasti, nak cadangan</option>
+        </optgroup>
+      </select>
+    </label>
+    {jenis === 'hubungi' && <>
+      <label>Tujuan *<select name="tujuan" required>
+        <option value="">Pilih</option><option>Tanya harga dan stok</option><option value="Tempah lawatan dan test drive">Tempah lawatan dan test drive</option><option>Semak loan</option><option>Trade-in kereta lama</option>
+      </select></label>
+      <label>Bajet harga kereta *<select name="bajet" required>
+        <option value="">Pilih</option><option>Bawah RM150k</option><option>RM150k hingga RM200k</option><option>RM200k hingga RM300k</option><option>Atas RM300k</option>
+      </select></label>
+      <label>Cara bayaran *<select name="bayaran" required>
+        <option value="">Pilih</option><option>Loan bank</option><option>Tunai</option><option>Belum pasti</option>
+      </select></label>
+    </>}
+    {jenis === 'loan' && <>
+      <label>Pekerjaan *<select name="kerja" required>
+        <option value="">Pilih</option><option>Kakitangan kerajaan</option><option>Swasta</option><option>Bekerja sendiri / bisnes</option><option>Lain-lain</option>
+      </select></label>
+      <label>Gaji bersih sebulan (RM) *<input name="gaji" type="number" inputmode="numeric" min="0" required></label>
+      <label>Komitmen bulanan lain (RM) *<input name="komitmen" type="number" inputmode="numeric" min="0" placeholder="rumah, PTPTN, kad kredit. Tiada: 0" required></label>
+      <label>Deposit yang ada (RM) *<input name="deposit" type="number" inputmode="numeric" min="0" required></label>
+    </>}
+    <label>Bila nak beli? *<select name="bila" required>
+      <option value="">Pilih</option><option>Secepat mungkin</option><option>Dalam 1 bulan</option><option>1 hingga 3 bulan</option><option>Sekadar tinjau</option>
+    </select></label>
+    <label>Negeri *<select name="negeri" required><option value="">Pilih</option>{negeri.map((n) => <option>{n}</option>)}</select></label>
+    <label class="penuh">Mesej (pilihan)<textarea name="mesej" rows="3" placeholder={jenis === 'loan' ? 'cth tempoh loan yang dimahukan' : 'cth tarikh nak datang showroom, kereta trade-in'}></textarea></label>
+  </div>
+  <p class="borang-ralat" role="alert" hidden></p>
+  <button type="submit" class="btn-emas besar">{jenis === 'loan' ? 'Hantar untuk semakan loan' : 'Hantar dan sambung ke WhatsApp'}</button>
+  <p class="kecil">Selepas dihantar, WhatsApp akan dibuka dengan maklumat anda supaya Iqbal boleh terus membantu. Maklumat anda hanya digunakan untuk urusan pembelian ini.</p>
+</form>
+<div class="borang-siap" id="borang-siap" hidden>
+  <h3>Terima kasih, maklumat diterima.</h3>
+  <p>WhatsApp sedang dibuka. Jika tidak terbuka, <a id="pautan-wa" href="#" rel="nofollow">tekan di sini</a>.</p>
+</div>
+<script is:inline>
+(function () {
+  var f = document.getElementById('borang-lead'); if (!f) return;
+  var q = new URLSearchParams(location.search), sel = f.kereta;
+  // isi awal dari URL: ?kereta=<id> atau ?model=<slug>, ?tujuan=lawatan
+  var pil = [].find.call(sel.options, function (o) { return q.get('kereta') ? o.dataset.id === q.get('kereta') : q.get('model') && o.dataset.model === q.get('model'); });
+  if (pil) pil.selected = true;
+  if (f.tujuan && q.get('tujuan') === 'lawatan') f.tujuan.value = 'Tempah lawatan dan test drive';
+  var rm = function (v) { return v === '' ? '-' : 'RM ' + (+v).toLocaleString('en-MY'); };
+  var err = f.querySelector('.borang-ralat');
+  f.onsubmit = function (e) {
+    e.preventDefault();
+    var tel = f.telefon.value.replace(/[^\d+]/g, '');
+    var salah = [].filter.call(f.querySelectorAll('[required]'), function (x) { return !x.value.trim(); });
+    if (!/^(\+?60|0)1\d{7,9}$/.test(tel)) salah.push(f.telefon);
+    f.querySelectorAll('.salah').forEach(function (x) { x.classList.remove('salah'); });
+    if (salah.length) { salah.forEach(function (x) { x.classList.add('salah'); }); err.textContent = 'Sila lengkapkan medan bertanda merah' + (salah.indexOf(f.telefon) >= 0 ? ' (no. telefon Malaysia, cth 0123456789)' : '') + '.'; err.hidden = false; salah[0].focus(); return; }
+    err.hidden = true;
+    var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
+    d.jenis = f.dataset.jenis; d.sumber = document.referrer || ''; d.utm = location.search; d.gclid = q.get('gclid') || '';
+    if (d.tujuan) d.mesej = '[' + d.tujuan + '] ' + (d.mesej || '');
+    var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Menghantar...';
+    var baris = ['Salam Iqbal, saya ' + d.nama + '.', d.jenis === 'loan' ? 'Saya nak semak kelayakan loan.' : (d.tujuan ? 'Tujuan: ' + d.tujuan : ''), 'Kereta: ' + d.kereta];
+    if (d.jenis === 'loan') baris.push('Pekerjaan: ' + d.kerja, 'Gaji bersih: ' + rm(d.gaji), 'Komitmen bulanan: ' + rm(d.komitmen), 'Deposit: ' + rm(d.deposit));
+    else baris.push('Bajet: ' + d.bajet, 'Bayaran: ' + d.bayaran);
+    baris.push('Bila nak beli: ' + d.bila, 'Negeri: ' + d.negeri);
+    if (f.mesej.value.trim()) baris.push('Mesej: ' + f.mesej.value.trim());
+    var wa = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(baris.filter(Boolean).join('\n'));
+    var pergi = function () { f.hidden = true; var s = document.getElementById('borang-siap'); s.hidden = false; document.getElementById('pautan-wa').href = wa; location.href = wa; };
+    (window.dataLayer = window.dataLayer || []).push({ event: 'lead_borang', jenis: d.jenis });
+    var t = setTimeout(pergi, 3000);
+    fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d), keepalive: true })
+      .catch(function () {}).then(function () { clearTimeout(t); pergi(); });
+  };
+})();
+</script>

@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import KadKereta from '../../components/KadKereta.astro';
 import site from '../../site.config.mjs';
-import { semuaKereta, waLink } from '../../lib/kereta';
+import { semuaKereta, hubungi } from '../../lib/kereta';
 
 export function getStaticPaths() {
   return site.model.map((m) => ({ params: { model: m.slug }, props: { m } }));
@@ -20,7 +20,7 @@ const ada = kereta.filter((k) => !k.data.contoh);
     <p class="crumb"><a href="/">Utama</a> › {m.nama}</p>
     <h1>{m.nama} recon di {site.lokasi}</h1>
     {kereta.length === 0
-      ? <p>Tiada stok {m.nama} sekarang. <a href={waLink(`Salam Iqbal, saya cari ${m.nama} recon. Ada stok masuk tak lama lagi?`)} rel="nofollow">Tanya bila stok masuk</a>.</p>
+      ? <p>Tiada stok {m.nama} sekarang. <a href={hubungi({ model: m.slug })}>Minta Iqbal carikan</a>.</p>
       : <div class="grid">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>}
     {panduan && <a class="pautan-panduan" href={`/panduan/${panduan.id}/`}><Image src={panduan.data.thumbnail ?? panduan.data.gambar} alt="" width={240} format="webp" quality={70} /><span><small>Panduan harga</small>{panduan.data.tajuk}</span></a>}
   </div>
