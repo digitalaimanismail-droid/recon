@@ -9,7 +9,7 @@ const panduanKaki = (await getCollection('artikel')).filter((a) => !a.data.draf)
 interface Props { title: string; description?: string; noindex?: boolean; image?: string; schema?: object[]; teksWa?: string; kereta?: string }
 const { title, description = site.description, noindex = false, image, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const fullTitle = Astro.url.pathname === '/' ? `${site.name}: ${site.tagline}` : `${title} | ${site.name}`;
+const fullTitle = Astro.url.pathname === '/' ? `${site.name}: ${site.tagline}` : (title.length + site.name.length + 3 <= 62 ? `${title} | ${site.name}` : title);
 const ogImage = image ? new URL(image, site.url).href : undefined;
 const kedai = {
   '@context': 'https://schema.org', '@type': 'Person', name: site.ejen, alternateName: site.name, url: site.url + '/',

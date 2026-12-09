@@ -1,5 +1,5 @@
 ---
-tajuk: "Alphard dan Vellfire 40-Series vs 30-Series: Mana Pilihan Anda?"
+tajuk: "Alphard dan Vellfire 40-Series vs 30-Series: Apa Beza?"
 deskripsi: "Beza Alphard dan Vellfire 40-series dan 30-series: tahun, enjin, kelengkapan dan harga recon Disember 2026. Bila 30-series cukup, bila patut tambah bajet."
 model: vellfire
 terbit: 2026-12-09
