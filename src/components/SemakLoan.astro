@@ -1,0 +1,37 @@
+---
+// Borang semak kelayakan loan: tiada server, maklumat dihantar ke WhatsApp.
+import site from '../site.config.mjs';
+import { semuaKereta } from '../lib/kereta';
+interface Props { pilih?: string }
+const { pilih } = Astro.props;
+const kereta = (await semuaKereta()).filter((k) => k.data.status !== 'terjual');
+---
+<section class="semak" id="semak-loan">
+  <div>
+    <h2>Semak kelayakan loan</h2>
+    <p>Isi 5 maklumat ini. Kami semak dengan bank dan balas di WhatsApp. Tiada caj, tiada komitmen.</p>
+  </div>
+  <form id="borang-loan" data-wa={site.whatsapp}>
+    <label>Nama<input name="nama" autocomplete="name" required></label>
+    <label>Gaji bersih sebulan (RM)<input name="gaji" type="number" inputmode="numeric" required></label>
+    <label>Komitmen bulanan lain (RM)<input name="komit" type="number" inputmode="numeric" placeholder="rumah, PTPTN, kad kredit"></label>
+    <label>Deposit yang ada (RM)<input name="dp" type="number" inputmode="numeric"></label>
+    <label>Kereta yang diminati<select name="kereta">
+      <option value="">Belum pasti</option>
+      {kereta.map((k) => <option selected={k.id === pilih}>{k.data.tajuk}{k.data.tahun ? ` (${k.data.tahun})` : ''}{k.data.ref ? `, ref ${k.data.ref}` : ''}</option>)}
+    </select></label>
+    <button type="submit" class="btn-wa">Hantar untuk semakan</button>
+  </form>
+</section>
+<script is:inline>
+(function () {
+  var f = document.getElementById('borang-loan'); if (!f) return;
+  var rm = function (v) { return v ? 'RM ' + (+v).toLocaleString('en-MY') : '-'; };
+  f.onsubmit = function (e) {
+    e.preventDefault();
+    var m = 'Salam, saya nak semak kelayakan loan.\nNama: ' + f.nama.value + '\nGaji bersih: ' + rm(f.gaji.value) +
+      '\nKomitmen bulanan: ' + rm(f.komit.value) + '\nDeposit: ' + rm(f.dp.value) + '\nKereta: ' + (f.kereta.value || 'Belum pasti');
+    location.href = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(m);
+  };
+})();
+</script>

@@ -4,8 +4,12 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import KiraLoan from '../../components/KiraLoan.astro';
 import Lawatan from '../../components/Lawatan.astro';
+import Proses from '../../components/Proses.astro';
+import Faq from '../../components/Faq.astro';
+import KadKereta from '../../components/KadKereta.astro';
+import SemakLoan from '../../components/SemakLoan.astro';
 import site from '../../site.config.mjs';
-import { semuaKereta, namaModel, rm, km, labelStatus, waLink, bulanan, perks } from '../../lib/kereta';
+import { semuaKereta, namaModel, rm, km, labelStatus, waLink, bulanan } from '../../lib/kereta';
 
 export async function getStaticPaths() {
   const list = await semuaKereta();
@@ -32,13 +36,24 @@ const schema = {
   ...(d.harga ? { offers: { '@type': 'Offer', price: d.harga, priceCurrency: 'MYR', url,
       availability: d.status === 'ada' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' } } : {}),
 };
+const semua = await semuaKereta();
+const serupa = semua.filter((x) => x.id !== k.id && x.data.status !== 'terjual')
+  .sort((a, b) => (+(b.data.model === d.model) - +(a.data.model === d.model)) || Math.abs((a.data.harga ?? 0) - (d.harga ?? 0)) - Math.abs((b.data.harga ?? 0) - (d.harga ?? 0)))
+  .slice(0, 4);
+const cip = [d.tahun && ['Tahun', String(d.tahun)], d.mileage && ['Mileage', km(d.mileage)], d.gred && ['Gred lelong', d.gred], d.keadaan && ['Keadaan', d.keadaan], d.ref && ['Ref', d.ref]].filter(Boolean) as string[][];
+const faqKereta = [
+  ...(d.gred ? [{ q: `Apa maksud gred lelong ${d.gred}?`, a: `Gred lelong ialah markah keadaan dari rumah lelong di Jepun. ${+d.gred >= 5 ? 'Gred 5 bermaksud keadaan hampir seperti baru.' : +d.gred >= 4.5 ? 'Gred 4.5 bermaksud keadaan sangat baik dengan kesan pakai yang sangat sedikit.' : 'Gred 4 bermaksud keadaan baik dengan kesan pakai biasa.'} Minta helaian lelong kereta ini di WhatsApp untuk lihat butiran penuh.` }] : []),
+  ...(d.harga ? [{ q: `Berapa bulanan ${d.tajuk} ini?`, a: `Anggaran ${rm(bulanan(d.harga))} sebulan dengan deposit 10%, kadar rata 2.6% selama 7 tahun. Guna kalkulator di halaman ini untuk tukar deposit dan tempoh.` }] : []),
+  { q: 'Ada waranti?', a: 'Ada, waranti 8 tahun tanpa had mileage.' },
+  { q: 'Boleh hantar ke negeri lain?', a: 'Boleh, kami hantar ke seluruh Malaysia.' },
+];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqKereta.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+
 ---
-<Base title={`${d.tajuk} recon ${site.lokasi}`} description={`${d.tajuk}${d.tahun ? ' ' + d.tahun : ''}, ${rm(d.harga)}. Lihat gambar, spesifikasi dan tanya terus melalui WhatsApp.`}
-  noindex={d.contoh} image={og.src} schema={[schema]}>
+<Base title={`${d.tajuk}${d.tahun ? ' ' + d.tahun : ''} recon ${site.lokasi}`} description={`${d.tajuk}${d.tahun ? ' ' + d.tahun : ''}, ${rm(d.harga)}${d.harga ? ' atau anggaran ' + rm(bulanan(d.harga)) + ' sebulan' : ''}. Waranti 8 tahun, loan penuh. Lihat gambar dan tanya di WhatsApp.`}
+  noindex={d.contoh} image={og.src} schema={[schema, faqSchema]} teksWa={teksWa}>
   <div class="wrap">
     <p class="crumb"><a href="/">Utama</a> › <a href={`/model/${d.model}/`}>{namaModel(d.model)}</a></p>
-    <h1>{d.tajuk}</h1>
-    {d.contoh && <p class="nota">Ini data contoh. Ganti dengan kereta sebenar.</p>}
   </div>
   <div class="galeri" aria-label="Gambar">
     {gambarPenuh.map(({ g, penuh }, i) => (
@@ -46,13 +61,28 @@ const schema = {
         loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></a>
     ))}
   </div>
-  {d.gambar.length > 1 && <p class="wrap kecil">Leret ke tepi untuk {d.gambar.length} gambar. Tekan gambar untuk saiz penuh.</p>}
+  <p class="wrap kecil">{d.gambar.length} gambar. Leret ke tepi, tekan untuk saiz penuh.</p>
   <div class="wrap dua">
     <div>
-      <p class="harga besar">{rm(d.harga)}</p>
-      {d.harga && <p class="bulanan">Anggaran {rm(bulanan(d.harga))} sebulan · <a href="#kira-loan">Kira loan</a></p>}
-      <table class="spek">{spek.map(([a, b]) => <tr><th>{a}</th><td>{b}</td></tr>)}</table>
+      <span class={`lencana-teks ${d.status}`}>{labelStatus[d.status]}</span>
+      <h1>{d.tajuk}</h1>
+      <div class="harga-blok">
+        <p class="harga besar">{rm(d.harga)}</p>
+        {d.harga && <p class="bulanan">atau <strong>{rm(bulanan(d.harga))}</strong> sebulan · <a href="#kira-loan">kira sendiri</a></p>}
+      </div>
+      <ul class="cip">{cip.map(([a, b]) => <li><span>{a}</span><strong>{b}</strong></li>)}</ul>
+      <div class="termasuk">
+        <h2>Termasuk dengan kereta ini</h2>
+        <ul>
+          <li>🛡️ Waranti 8 tahun, mileage tanpa had</li>
+          <li>🏦 Loan penuh diuruskan, deposit rendah</li>
+          <li>🚚 Penghantaran ke seluruh Malaysia</li>
+          <li>👀 Boleh datang tengok dan test drive</li>
+        </ul>
+      </div>
       {d.harga && d.status !== 'terjual' && <KiraLoan harga={d.harga} tajuk={d.tajuk} tahun={d.tahun} ref={d.ref} url={url} />}
+      <h2>Spesifikasi</h2>
+      <table class="spek">{spek.map(([a, b]) => <tr><th>{a}</th><td>{b}</td></tr>)}</table>
       <div class="isi"><Content /></div>
       {d.youtube && (
         <a class="yt" href={`https://www.youtube.com/watch?v=${d.youtube}`} rel="nofollow">
@@ -60,13 +90,22 @@ const schema = {
           <span>▶ Tonton video</span>
         </a>
       )}
+      <Proses />
+      <Faq senarai={faqKereta} tajuk={`Soalan tentang ${d.tajuk}`} />
     </div>
     <aside class="cta">
+      <p class="cta-harga">{rm(d.harga)}</p>
       <a class="btn-wa" href={waLink(teksWa)} rel="nofollow">WhatsApp tentang kereta ini</a>
       <a class="btn-tel" href={`tel:+${site.whatsapp}`}>📞 Telefon 0{site.whatsapp.slice(2)}</a>
-      <ul class="perks-kecil">{perks.map((p) => <li>✅ {p}</li>)}<li>✅ Boleh datang tengok kereta</li></ul>
+      <a class="btn-tel" href="#semak-loan">💳 Semak kelayakan loan</a>
       {d.status !== 'terjual' && <Lawatan tajuk={d.tajuk} ref={d.ref} url={url} />}
     </aside>
   </div>
-  <a class="wa-lekat btn-wa" href={waLink(teksWa)} rel="nofollow">WhatsApp</a>
+  <div class="wrap"><SemakLoan pilih={k.id} /></div>
+  {serupa.length > 0 && (
+    <section class="wrap">
+      <h2>Kereta lain yang mungkin anda minat</h2>
+      <div class="grid">{serupa.map((x) => <KadKereta k={x} />)}</div>
+    </section>
+  )}
 </Base>

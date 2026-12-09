@@ -1,0 +1,8 @@
+---
+interface Props { senarai: { q: string; a: string }[]; tajuk?: string }
+const { senarai, tajuk = 'Soalan lazim' } = Astro.props;
+---
+<section class="faq" id="faq">
+  <h2>{tajuk}</h2>
+  {senarai.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+</section>

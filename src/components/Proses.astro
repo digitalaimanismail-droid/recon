@@ -1,0 +1,12 @@
+---
+const langkah = [
+  ['Pilih kereta', 'Semak gambar, gred dan harga. Kira bulanan terus di halaman kereta.'],
+  ['Semak loan', 'Hantar maklumat gaji di WhatsApp. Kami semak dengan bank untuk anda.'],
+  ['Datang tengok', 'Tempah masa, tengok dan test drive kereta di Alor Setar.'],
+  ['Ambil kunci', 'Siap dokumen, terus pandu balik atau kami hantar ke rumah.'],
+];
+---
+<section class="proses">
+  <h2>Beli dalam 4 langkah</h2>
+  <ol>{langkah.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}</ol>
+</section>
