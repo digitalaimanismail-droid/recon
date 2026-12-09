@@ -29,8 +29,16 @@ const kereta = defineCollection({
 
 const artikel = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/artikel' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     tajuk: z.string(),                           // H1 + title
+    label: z.string(),                           // teks besar thumbnail, cth "Harga Vellfire Recon"
+    chip: z.string().optional(),                 // pelekat harga thumbnail, cth "dari RM120k"
+    kategori: z.string().default('Panduan harga'),
+    gambar: image(),                             // gambar utama
+    gambarAlt: z.string(),
+    kredit: z.string(),                          // cth "Foto: stok Iqbal Recon" / "Foto: Pexels"
+    thumbnail: image().optional(),               // dijana oleh scripts/thumbnail.cjs
+    susunan: z.number().default(50),
     deskripsi: z.string().max(170),
     model: z.enum(modelSlugs).optional(),        // stok berkaitan
     terbit: z.coerce.date(),

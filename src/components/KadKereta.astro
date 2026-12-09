@@ -15,7 +15,7 @@ const jenama = namaModel(d.model).split(' ')[0];
     <Image src={d.gambar[0]} alt={d.tajuk} widths={[360, 600]} sizes="(max-width: 560px) 48vw, 300px" format="webp" quality={65}
       loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
     <span class={`lencana ${d.status}`}>{labelStatus[d.status]}</span>
-    {baru && <span class="lencana baru">BARU</span>}
+    {baru && <span class="lencana baru">{d.tahun}</span>}
   </div>
   <div class="kad-waranti">🛡️ Waranti 8 tahun</div>
   <div class="kad-isi">

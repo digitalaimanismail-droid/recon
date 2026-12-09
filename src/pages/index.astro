@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import KadKereta from '../components/KadKereta.astro';
 import Tentang from '../components/Tentang.astro';
@@ -9,13 +10,14 @@ import Faq from '../components/Faq.astro';
 import site from '../site.config.mjs';
 import { semuaKereta, waLink, namaModel, bulanan, rm } from '../lib/kereta';
 import { faqKedai } from '../lib/faq';
-const panduan = (await getCollection('artikel')).filter((a) => !a.data.draf);
+const panduan = (await getCollection('artikel')).filter((a) => !a.data.draf).sort((a, b) => a.data.susunan - b.data.susunan);
 const kereta = await semuaKereta();
 const ada = kereta.filter((k) => k.data.status === 'ada');
 const kiraan = (slug: string) => kereta.filter((k) => k.data.model === slug && k.data.status !== 'terjual').length;
 const jenama = [...new Set(kereta.map((k) => namaModel(k.data.model).split(' ')[0]))].sort();
 const modelAda = site.model.filter((m) => kiraan(m.slug) > 0);
 const keadaan = [...new Set(kereta.map((k) => k.data.keadaan).filter(Boolean))].sort();
+const pameran = [...ada].sort((x, y) => (y.data.harga ?? 0) - (x.data.harga ?? 0)).slice(0, 6);
 const hargaMin = Math.min(...ada.map((k) => k.data.harga ?? Infinity));
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: faqKedai.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -23,66 +25,105 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
 <Base title={site.tagline} schema={[faqSchema]}>
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="hero-lencana">🛡️ Waranti 8 tahun · mileage tanpa had</p>
-      <h1>Kereta recon premium di Alor Setar, dengan loan penuh dan deposit rendah</h1>
-      <p class="hero-sub">Vellfire, Civic Type R FL5, Mercedes, Porsche dan lagi. Harga dan bulanan dipaparkan terang, terus tanya di WhatsApp.</p>
-      <div class="hero-cta">
-        <a class="btn-wa besar" href="#stok">Lihat {ada.length} kereta ada stok</a>
-        <a class="btn-garis" href="#semak-loan">Semak kelayakan loan</a>
+      <div>
+        <p class="kening">Kereta recon premium · Alor Setar</p>
+        <h1>Kereta recon premium di Alor Setar, <em>tanpa harga kereta baru.</em></h1>
+        <p class="hero-sub">Vellfire, Civic Type R FL5, Mercedes dan Porsche, gred lelong 4.5 hingga 5. Setiap kereta datang dengan waranti 8 tahun, dan loan penuh diuruskan untuk anda.</p>
+        <div class="hero-cta">
+          <a class="btn-emas besar" href="#stok">Lihat {ada.length} kereta sedia ada</a>
+          <a class="btn-garis besar" href={waLink('Salam Iqbal, saya nak tanya pasal stok kereta recon.')} rel="nofollow">WhatsApp Iqbal</a>
+        </div>
+        <ul class="statistik">
+          <li><strong>{ada.length}</strong><span>kereta sedia</span></li>
+          {isFinite(hargaMin) && <li><strong>{rm(bulanan(hargaMin)).replace('RM ', 'RM')}</strong><span>bulanan serendah</span></li>}
+          <li><strong>8 thn</strong><span>waranti</span></li>
+          <li><strong>Loan</strong><span>penuh diuruskan</span></li>
+        </ul>
       </div>
-      <ul class="statistik">
-        <li><strong>{ada.length}</strong><span>kereta sedia</span></li>
-        {isFinite(hargaMin) && <li><strong>{rm(bulanan(hargaMin)).replace('RM ', 'RM')}</strong><span>bulanan serendah</span></li>}
-        <li><strong>8 thn</strong><span>waranti</span></li>
-        <li><strong>🇲🇾</strong><span>hantar seluruh Malaysia</span></li>
-      </ul>
+      <div class="pameran" aria-label="Kereta pilihan">
+        <div class="pameran-trek" id="pameran">
+          {pameran.map((k, i) => (
+            <a class="pameran-kad" href={`/kereta/${k.id}/`}>
+              <Image src={k.data.gambar[0]} alt={k.data.tajuk} widths={[420, 640]} sizes="(max-width: 960px) 78vw, 290px" format="webp" quality={70} loading={i < 2 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+              <div class="pameran-isi">
+                <small>{k.data.tahun} · Gred {k.data.gred ?? '-'}</small>
+                <h3>{k.data.tajuk}</h3>
+                <p>{rm(k.data.harga)} {k.data.harga && <span>± {rm(bulanan(k.data.harga))}/bulan</span>}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+        <div class="pameran-nav"><button type="button" data-a="-1" aria-label="Sebelum">←</button><button type="button" data-a="1" aria-label="Seterusnya">→</button></div>
+      </div>
     </div>
   </section>
 
-  <section id="stok" class="wrap">
-    <h2>Stok terkini</h2>
-    <form class="alat" id="penapis" onsubmit="return false" role="search">
-      <input type="search" name="q" placeholder="Cari model, cth Vellfire, Type R" aria-label="Cari model">
-      <select name="susun" aria-label="Susun">
-        <option value="baru">Terbaru</option><option value="murah">Harga: rendah ke tinggi</option>
-        <option value="mahal">Harga: tinggi ke rendah</option><option value="km">Mileage paling rendah</option>
-      </select>
-      <button type="button" class="btn-penapis" aria-expanded="false" aria-controls="panel-penapis">⚙ Penapis</button>
-      <div class="chips cepat">{modelAda.map((m) => <button type="button" data-m={m.slug}>{m.nama} <span>{kiraan(m.slug)}</span></button>)}</div>
-      <div class="panel" id="panel-penapis" hidden>
-        <label>Jenama<select name="jenama"><option value="">Semua</option>{jenama.map((j) => <option>{j}</option>)}</select></label>
-        <label>Model<select name="model"><option value="">Semua</option>{modelAda.map((m) => <option value={m.slug}>{m.nama}</option>)}</select></label>
-        <label>Harga min (RM)<input type="number" name="hmin" inputmode="numeric" placeholder="cth 100000"></label>
-        <label>Harga maks (RM)<input type="number" name="hmax" inputmode="numeric" placeholder="cth 300000"></label>
-        <label>Tahun min<input type="number" name="tmin" inputmode="numeric" placeholder="cth 2020"></label>
-        <label>Tahun maks<input type="number" name="tmax" inputmode="numeric" placeholder="cth 2025"></label>
-        <label>Mileage maks (km)<input type="number" name="kmax" inputmode="numeric" placeholder="cth 60000"></label>
-        <label>Keadaan<select name="keadaan"><option value="">Semua</option>{keadaan.map((c) => <option>{c}</option>)}</select></label>
-      </div>
-      <p class="kiraan"><span id="kira">Semua {kereta.length} kereta</span> <button type="reset" class="padam" hidden>✕ Kosongkan</button></p>
-    </form>
-    <div class="grid" id="senarai">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>
-    <p id="kosong" hidden>Tiada kereta yang sepadan. <a href={waLink('Salam Iqbal, saya cari kereta recon. Boleh bantu carikan?')} rel="nofollow">Minta kami carikan di WhatsApp</a>.</p>
-  </section>
-
-  <section class="jalur"><div class="wrap"><Proses /></div></section>
-  <div class="wrap"><SemakLoan /></div>
-  <section class="kenapa wrap">
-    <h2>Kenapa beli dengan kami</h2>
-    <ul class="kenapa-grid">
-      <li><strong>🛡️ Waranti 8 tahun</strong><span>Mileage tanpa had untuk setiap kereta yang kami jual.</span></li>
-      <li><strong>🏦 Loan penuh</strong><span>Kami uruskan dengan bank, termasuk pakej deposit rendah.</span></li>
-      <li><strong>📋 Gred lelong terang</strong><span>Gred, mileage dan nombor rujukan dipaparkan untuk setiap kereta.</span></li>
-      <li><strong>🚚 Hantar ke rumah</strong><span>Penghantaran ke seluruh Malaysia, urusan boleh dibuat dari jauh.</span></li>
+  <section class="amanah">
+    <ul class="wrap">
+      <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><strong>Waranti 8 tahun</strong><span>Mileage tanpa had</span></div></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><strong>Loan penuh diuruskan</strong><span>Deposit rendah, semak percuma</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5M9 8h3"/></svg><div><strong>Gred lelong dipaparkan</strong><span>Gred, mileage dan no. rujukan</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><div><strong>Hantar seluruh Malaysia</strong><span>Urusan boleh dibuat dari jauh</span></div></li>
     </ul>
   </section>
+
+  <section id="stok" class="seksyen">
+    <div class="wrap">
+      <div class="seksyen-kepala naik">
+        <div><p class="kening">Stok terkini</p><h2>Pilih kereta anda</h2></div>
+        <p>Harga dan anggaran bulanan dipaparkan terang. Tekan kereta untuk semua gambar, spesifikasi dan kalkulator loan.</p>
+      </div>
+      <form class="alat" id="penapis" onsubmit="return false" role="search">
+        <input type="search" name="q" placeholder="Cari model, cth Vellfire, Type R" aria-label="Cari model">
+        <select name="susun" aria-label="Susun">
+          <option value="baru">Terbaru</option><option value="murah">Harga: rendah ke tinggi</option>
+          <option value="mahal">Harga: tinggi ke rendah</option><option value="km">Mileage paling rendah</option>
+        </select>
+        <button type="button" class="btn-penapis" aria-expanded="false" aria-controls="panel-penapis">⚙ Penapis</button>
+        <div class="chips cepat">{modelAda.map((m) => <button type="button" data-m={m.slug}>{m.nama} <span>{kiraan(m.slug)}</span></button>)}</div>
+        <div class="panel" id="panel-penapis" hidden>
+          <label>Jenama<select name="jenama"><option value="">Semua</option>{jenama.map((j) => <option>{j}</option>)}</select></label>
+          <label>Model<select name="model"><option value="">Semua</option>{modelAda.map((m) => <option value={m.slug}>{m.nama}</option>)}</select></label>
+          <label>Harga min (RM)<input type="number" name="hmin" inputmode="numeric" placeholder="cth 100000"></label>
+          <label>Harga maks (RM)<input type="number" name="hmax" inputmode="numeric" placeholder="cth 300000"></label>
+          <label>Tahun min<input type="number" name="tmin" inputmode="numeric" placeholder="cth 2020"></label>
+          <label>Tahun maks<input type="number" name="tmax" inputmode="numeric" placeholder="cth 2025"></label>
+          <label>Mileage maks (km)<input type="number" name="kmax" inputmode="numeric" placeholder="cth 60000"></label>
+          <label>Keadaan<select name="keadaan"><option value="">Semua</option>{keadaan.map((c) => <option>{c}</option>)}</select></label>
+        </div>
+        <p class="kiraan"><span id="kira">Semua {kereta.length} kereta</span> <button type="reset" class="padam" hidden>✕ Kosongkan</button></p>
+      </form>
+      <div class="grid" id="senarai">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>
+      <p id="kosong" hidden>Tiada kereta yang sepadan. <a href={waLink('Salam Iqbal, saya cari kereta recon. Boleh bantu carikan?')} rel="nofollow">Minta kami carikan di WhatsApp</a>.</p>
+    </div>
+  </section>
+
   {panduan.length > 0 && (
-    <section class="wrap" id="panduan">
-      <h2>Panduan harga kereta recon</h2>
-      <ul class="senarai-artikel">{panduan.map((a) => <li><a href={`/panduan/${a.id}/`}><strong>{a.data.tajuk}</strong></a></li>)}</ul>
+    <section class="seksyen gelap" id="panduan">
+      <div class="wrap">
+        <div class="seksyen-kepala naik">
+          <div><p class="kening">Pusat rujukan pembeli</p><h2>Faham dulu, baru beli</h2></div>
+          <p>Harga pasaran ikut tahun, kos memiliki dan senarai semak, dengan sumber bertarikh. Sesuai untuk pembeli kali pertama.</p>
+        </div>
+        <div class="panduan-grid">
+          {panduan.map((a, i) => (
+            <a class={`kad-panduan naik${i === 0 && a.data.susunan === 0 ? ' utama' : ''}`} href={`/panduan/${a.id}/`}>
+              <Image src={a.data.thumbnail ?? a.data.gambar} alt={a.data.tajuk} widths={[480, 800]} sizes="(max-width: 700px) 92vw, 380px" format="webp" quality={72} />
+              <div><small>{a.data.kategori}</small><h3>{a.data.tajuk}</h3><p>{a.data.deskripsi}</p></div>
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
   )}
-  <div class="wrap"><Faq senarai={faqKedai} /></div>
+
+  <section class="seksyen">
+    <div class="wrap">
+      <div class="naik"><Proses /></div>
+      <SemakLoan />
+      <div class="naik"><Faq senarai={faqKedai} /></div>
+    </div>
+  </section>
   <Tentang />
 </Base>
 <script is:inline>
@@ -129,5 +170,11 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
   f.addEventListener('reset', function () { setTimeout(jalan, 0); });
   var p = new URLSearchParams(location.search); if (p.get('model')) { f.model.value = p.get('model'); }
   jalan();
+})();
+(function () {
+  var t = document.getElementById('pameran'); if (!t) return;
+  document.querySelectorAll('.pameran-nav button').forEach(function (b) {
+    b.onclick = function () { t.scrollBy({ left: +b.dataset.a * t.firstElementChild.offsetWidth * 1.05, behavior: 'smooth' }); };
+  });
 })();
 </script>

@@ -3,6 +3,13 @@ tajuk: "Harga Alphard Recon 2026: Senarai Ikut Tahun dan Bulanan"
 deskripsi: "Harga Toyota Alphard recon ikut tahun: 30-series RM161k hingga RM190k, 40-series 2024 sekitar RM239k hingga RM245k. Anggaran bulanan dan perkara untuk disemak."
 model: alphard
 terbit: 2026-12-09
+label: "Harga Alphard Recon"
+chip: "RM161k hingga RM245k"
+gambar: ../../assets/panduan/alphard-1.jpg
+gambarAlt: "Toyota Vellfire 40-series putih dalam stok Iqbal Recon, kembar Alphard"
+kredit: "Foto: Toyota Vellfire 2025 dalam stok Iqbal Recon (Alphard berkongsi badan dan kabin yang sama)"
+thumbnail: ../../assets/panduan/thumb-harga-alphard-recon.jpg
+susunan: 3
 faq:
   - q: "Berapa harga Alphard recon sekarang?"
     a: "Pada Disember 2026, Alphard 40-series 2.5 Z tahun 2024 diiklankan sekitar RM239,000 hingga RM245,000 di Mudah. Model lama 30-series tahun 2018 hingga 2022 mempunyai harga median sekitar RM161,000 hingga RM190,000 (Carro, Jun 2026)."
@@ -41,6 +48,9 @@ Harga Alphard recon bergantung pada generasi (30-series atau 40-series), tahun d
 
 Harga iklan ialah harga minta. Harga akhir bergantung pada mileage, gred, warna dan kelengkapan seperti sunroof, HUD dan bumbung TV.
 
+![Kabin Toyota Vellfire 40-series dari baris kedua](../../assets/panduan/alphard-2.jpg)
+*Kabin Vellfire 40-series dalam stok Iqbal Recon. Alphard 40-series berkongsi susun atur kabin yang sama.*
+
 ## Berapa bulanan Alphard recon?
 
 Untuk Alphard RM240,000, anggaran bulanan ialah **RM3,040** dengan deposit 10%, kadar rata 2.6% dan tempoh 7 tahun. Kiraan menggunakan cara kadar rata yang biasa dipakai bank untuk pinjaman kereta.
@@ -59,6 +69,9 @@ Kadar sebenar bergantung pada bank, profil anda dan umur kereta. Guna kalkulator
 
 - **30-series (2015 hingga 2022):** pilihan banyak di pasaran, alat ganti mudah didapati, harga lebih rendah.
 - **40-series (2023 ke atas):** model generasi semasa. Unit recon yang biasa ditemui ialah 2.5 Z.
+
+![Kapal pengangkut kereta di pelabuhan](../../assets/panduan/kapal.jpg)
+*Kereta recon diimport dari Jepun dengan kapal pengangkut kereta. Foto: Pexels*
 
 ## Berapa kos tahunan memiliki Alphard?
 

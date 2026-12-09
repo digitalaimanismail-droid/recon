@@ -3,6 +3,13 @@ tajuk: "Harga Civic Type R FL5 Recon 2026: Berbanding Harga Baru"
 deskripsi: "Harga Honda Civic Type R FL5 recon Disember 2026: unit 2025 sekitar RM257k hingga RM265k, jauh bawah harga baru RM399,900. Bulanan dan perkara untuk disemak."
 model: civic-type-r-fl5
 terbit: 2026-12-09
+label: "Harga Type R FL5 Recon"
+chip: "RM240k hingga RM265k"
+gambar: ../../assets/panduan/fl5-1.jpg
+gambarAlt: "Honda Civic Type R FL5 merah 2025 di showroom"
+kredit: "Foto: Honda Civic Type R FL5 2025 dalam stok Iqbal Recon"
+thumbnail: ../../assets/panduan/thumb-harga-civic-type-r-fl5-recon.jpg
+susunan: 1
 faq:
   - q: "Berapa harga Civic Type R FL5 recon?"
     a: "Pada Disember 2026, FL5 recon tahun 2025 dengan mileage bawah 5,000 km diiklankan sekitar RM257,000 hingga RM265,000 di Mudah. Contoh iklan unit 2023 dan 2024 sekitar RM240,000 hingga RM242,000."
@@ -38,6 +45,9 @@ Harga FL5 recon bergantung pada tahun, mileage, gred lelong dan warna. Data di b
 
 Kebanyakan iklan FL5 recon menyebut gred lelong 5A. Harga iklan ialah harga minta, jadi tanya harga akhir dan apa yang termasuk.
 
+![Honda Civic Type R FL5 biru 2024](../../assets/panduan/fl5-2.jpg)
+*Civic Type R FL5 2024 biru dalam stok Iqbal Recon.*
+
 ## Kenapa FL5 recon jauh lebih murah daripada harga baru?
 
 Sebab utama ialah unit recon diimport dari Jepun dan bukan melalui Honda Malaysia, jadi struktur harganya berbeza. Kesannya, unit recon tidak membawa waranti pengeluar Honda Malaysia. Sebab itu waranti dari penjual dan sejarah kereta perlu disemak dengan teliti.
@@ -66,6 +76,9 @@ FL5 menggunakan enjin 2.0 liter VTEC Turbo dengan 330 PS dan 420 Nm, dipadankan 
 | Tork | 420 Nm |
 | Gearbox | Manual 6 kelajuan |
 | Pacuan | Roda depan |
+
+![Kerusi baldi Honda Civic Type R FL5](../../assets/panduan/fl5-3.jpg)
+*Kerusi baldi FL5. Semak kesan haus pada bahagian sisi kerusi. Foto: stok Iqbal Recon*
 
 ## Apa yang perlu disemak bila beli FL5 recon?
 

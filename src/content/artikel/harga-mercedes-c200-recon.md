@@ -3,6 +3,13 @@ tajuk: "Harga Mercedes C200 Recon 2026: W206 Ikut Tahun"
 deskripsi: "Harga Mercedes-Benz C200 W206 recon Disember 2026: unit 2021 dan 2022 sekitar RM198k hingga RM217k, berbanding C200 AMG Line baru RM292,888. Bulanan dan tips."
 model: mercedes-c200
 terbit: 2026-12-09
+label: "Harga Mercedes C200 Recon"
+chip: "RM198k hingga RM217k"
+gambar: ../../assets/panduan/c200-1.jpg
+gambarAlt: "Mercedes-Benz C200 AMG Line W206 hitam 2022"
+kredit: "Foto: Mercedes-Benz C200 AMG Line 2022 dalam stok Iqbal Recon"
+thumbnail: ../../assets/panduan/thumb-harga-mercedes-c200-recon.jpg
+susunan: 4
 faq:
   - q: "Berapa harga Mercedes C200 recon?"
     a: "Pada Disember 2026, C200 W206 recon tahun 2021 dan 2022 diiklankan sekitar RM197,800 hingga RM216,800 di Mudah. Kebanyakan iklan berada sekitar RM198,000 hingga RM199,000."
@@ -39,6 +46,9 @@ Harga C200 W206 recon bergantung pada tahun, mileage, gred lelong dan pakej (Ava
 
 Harga iklan ialah harga minta. Tanya harga akhir dan apa yang termasuk.
 
+![Mercedes-Benz C200 W206 hitam dari sisi belakang](../../assets/panduan/c200-3.jpg)
+*C200 AMG Line 2022 dalam stok Iqbal Recon.*
+
 ## Berapa bulanan Mercedes C200 recon?
 
 Untuk C200 RM200,000, anggaran bulanan ialah **RM2,533** dengan deposit 10%, kadar rata 2.6% dan tempoh 7 tahun.
@@ -58,6 +68,9 @@ C200 recon lebih berbaloi jika anda mahu generasi W206 pada harga lebih rendah, 
 | Harga | sekitar RM198,000 hingga RM217,000 | RM292,888 |
 | Waranti | ikut penjual | waranti Mercedes-Benz Malaysia |
 | Mileage | biasanya 20,000 hingga 50,000 km | 0 km |
+
+![Skrin tengah Mercedes-Benz C200 W206](../../assets/panduan/c200-2.jpg)
+*Skrin tengah W206. Pastikan semua fungsi dan bahasa sistem sudah ditukar. Foto: stok Iqbal Recon*
 
 ## Apa yang perlu disemak bila beli C200 recon?
 

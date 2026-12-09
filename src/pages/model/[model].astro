@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import KadKereta from '../../components/KadKereta.astro';
 import site from '../../site.config.mjs';
@@ -21,6 +22,6 @@ const ada = kereta.filter((k) => !k.data.contoh);
     {kereta.length === 0
       ? <p>Tiada stok {m.nama} sekarang. <a href={waLink(`Salam Iqbal, saya cari ${m.nama} recon. Ada stok masuk tak lama lagi?`)} rel="nofollow">Tanya bila stok masuk</a>.</p>
       : <div class="grid">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>}
-    {panduan && <p class="pautan-panduan">📘 <a href={`/panduan/${panduan.id}/`}>{panduan.data.tajuk}</a></p>}
+    {panduan && <a class="pautan-panduan" href={`/panduan/${panduan.id}/`}><Image src={panduan.data.thumbnail ?? panduan.data.gambar} alt="" width={240} format="webp" quality={70} /><span><small>Panduan harga</small>{panduan.data.tajuk}</span></a>}
   </div>
 </Base>

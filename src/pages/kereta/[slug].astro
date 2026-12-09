@@ -53,6 +53,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 ---
 <Base title={`${d.tajuk}${d.tahun ? ' ' + d.tahun : ''} recon ${site.lokasi}`} description={`${d.tajuk}${d.tahun ? ' ' + d.tahun : ''}, ${rm(d.harga)}${d.harga ? ' atau anggaran ' + rm(bulanan(d.harga)) + ' sebulan' : ''}. Waranti 8 tahun, loan penuh. Lihat gambar dan tanya di WhatsApp.`}
   noindex={d.contoh} image={og.src} schema={[schema, faqSchema]} teksWa={teksWa}>
+  <div class="pentas">
   <div class="wrap">
     <p class="crumb"><a href="/">Utama</a> › <a href={`/model/${d.model}/`}>{namaModel(d.model)}</a></p>
   </div>
@@ -63,6 +64,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     ))}
   </div>
   <p class="wrap kecil">{d.gambar.length} gambar. Leret ke tepi, tekan untuk saiz penuh.</p>
+  </div>
   <div class="wrap dua">
     <div>
       <span class={`lencana-teks ${d.status}`}>{labelStatus[d.status]}</span>
@@ -93,7 +95,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       )}
       <Proses />
       <Faq senarai={faqKereta} tajuk={`Soalan tentang ${d.tajuk}`} />
-      {panduan && <p class="pautan-panduan">📘 <a href={`/panduan/${panduan.id}/`}>{panduan.data.tajuk}</a></p>}
+      {panduan && <a class="pautan-panduan" href={`/panduan/${panduan.id}/`}><Image src={panduan.data.thumbnail ?? panduan.data.gambar} alt="" width={240} format="webp" quality={70} /><span><small>Panduan harga</small>{panduan.data.tajuk}</span></a>}
     </div>
     <aside class="cta">
       <p class="cta-harga">{rm(d.harga)}</p>

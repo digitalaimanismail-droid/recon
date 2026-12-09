@@ -3,6 +3,13 @@ tajuk: "Harga Vellfire Recon 2026: Ikut Tahun, Bulanan dan Tips"
 deskripsi: "Harga Toyota Vellfire recon ikut tahun: 30-series RM120k hingga RM169k, 40-series 2.4 Z Premier 2024 sekitar RM309k. Anggaran bulanan dan senarai semak."
 model: vellfire
 terbit: 2026-12-09
+label: "Harga Vellfire Recon"
+chip: "RM120k hingga RM309k"
+gambar: ../../assets/panduan/vellfire-1.jpg
+gambarAlt: "Toyota Vellfire 2.4 2025 putih di showroom Alor Setar"
+kredit: "Foto: Toyota Vellfire 2.4 2025 dalam stok Iqbal Recon"
+thumbnail: ../../assets/panduan/thumb-harga-vellfire-recon.jpg
+susunan: 2
 faq:
   - q: "Berapa harga Vellfire recon sekarang?"
     a: "Pada Disember 2026, Vellfire 40-series 2.4 Z Premier tahun 2024 diiklankan sekitar RM307,900 hingga RM309,000 di Mudah. Vellfire 30-series tahun 2015 hingga 2020 mempunyai harga median sekitar RM120,000 hingga RM169,000 (Carro, Jun 2026)."
@@ -43,6 +50,9 @@ Harga Vellfire recon bergantung pada generasi, tahun, gred lelong dan kelengkapa
 
 Unit 2025 dengan mileage rendah biasanya lebih tinggi daripada unit 2024. Harga iklan ialah harga minta, jadi tanya harga akhir dan apa yang termasuk.
 
+![Kerusi kapten kulit coklat Toyota Vellfire](../../assets/panduan/vellfire-2.jpg)
+*Kerusi kapten baris kedua Vellfire 2025 dalam stok Iqbal Recon.*
+
 ## Berapa bulanan Vellfire recon?
 
 Untuk Vellfire RM309,000, anggaran bulanan ialah **RM3,914** dengan deposit 10%, kadar rata 2.6% dan tempoh 7 tahun.
@@ -61,6 +71,9 @@ Pilih 30-series jika bajet sekitar RM120,000 hingga RM170,000, dan 40-series jik
 
 - **30-series:** banyak pilihan, alat ganti mudah, tetapi unit lama perlu disemak lebih teliti.
 - **40-series 2.4 Z Premier:** enjin 2.4 turbo, kelengkapan seperti sunroof, HUD dan pemantau titik buta selalu disebut dalam iklan.
+
+![Bahagian belakang Toyota Vellfire putih](../../assets/panduan/vellfire-3.jpg)
+*Pintu but elektrik antara bahagian yang perlu diuji. Foto: stok Iqbal Recon*
 
 ## Apa masalah biasa Vellfire yang perlu disemak?
 

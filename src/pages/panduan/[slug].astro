@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import KadKereta from '../../components/KadKereta.astro';
 import Faq from '../../components/Faq.astro';
@@ -12,19 +13,22 @@ export async function getStaticPaths() {
 }
 const { a } = Astro.props;
 const d = a.data;
-const { Content } = await render(a);
+const { Content, headings } = await render(a);
+const bab = headings.filter((h) => h.depth === 2 && h.text !== 'Sumber');
+const og = await getImage({ src: d.thumbnail ?? d.gambar, width: 1200, format: 'jpg', quality: 82 });
 const url = new URL(`/panduan/${a.id}/`, site.url).href;
 const tarikh = (t: Date) => t.toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' });
 const kini = d.kemaskini ?? d.terbit;
 const stok = (await semuaKereta()).filter((k) => k.data.status !== 'terjual');
 const stokModel = d.model ? stok.filter((k) => k.data.model === d.model) : [];
-const lain = stok.filter((k) => k.data.model !== d.model).slice(0, 4 - Math.min(stokModel.length, 4) || 0);
+const lain = stok.filter((k) => k.data.model !== d.model).slice(0, stokModel.length ? 3 : 6);
+const lainPanduan = (await getCollection('artikel')).filter((x) => !x.data.draf && x.id !== a.id).sort((x, y) => x.data.susunan - y.data.susunan).slice(0, 3);
 const nama = d.model ? namaModel(d.model) : 'kereta recon';
 const teksWa = `Salam Iqbal, saya baca panduan "${d.tajuk}". Saya nak tanya pasal ${nama}.`;
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: d.tajuk, description: d.deskripsi, url, inLanguage: 'ms-MY',
     datePublished: d.terbit.toISOString(), dateModified: kini.toISOString(),
-    author: { '@type': 'Organization', name: site.name, url: site.url + '/' }, publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' } },
+    image: new URL(og.src, site.url).href, author: { '@type': 'Organization', name: site.name, url: site.url + '/' }, publisher: { '@type': 'Organization', name: site.name, url: site.url + '/' } },
   ...(d.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Utama', item: site.url + '/' },
@@ -32,29 +36,54 @@ const schema = [
     { '@type': 'ListItem', position: 3, name: d.tajuk, item: url }] },
 ];
 ---
-<Base title={d.tajuk} description={d.deskripsi} schema={schema} teksWa={teksWa}>
-  <article class="wrap artikel">
-    <p class="crumb"><a href="/">Utama</a> › <a href="/panduan/">Panduan</a></p>
-    <h1>{d.tajuk}</h1>
-    <p class="meta-artikel">Dikemas kini {tarikh(kini)} · Oleh {site.name}, {site.lokasi}</p>
+<Base title={d.tajuk} description={d.deskripsi} schema={schema} teksWa={teksWa} image={og.src}>
+  <header class="artikel-kepala">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Utama</a> › <a href="/panduan/">Panduan</a></p>
+      <p class="kening" style="margin-top:22px">{d.kategori}</p>
+      <h1>{d.tajuk}</h1>
+      <p class="meta-artikel"><span>Dikemas kini {tarikh(kini)}</span><span>Oleh {site.name}, {site.lokasi}</span><span>Sumber bertarikh disenaraikan</span></p>
+      <figure class="gambar-utama">
+        <Image src={d.gambar} alt={d.gambarAlt} widths={[640, 980, 1400]} sizes="(max-width: 1000px) 94vw, 940px" format="webp" quality={74} loading="eager" fetchpriority="high" />
+        <figcaption>{d.kredit}</figcaption>
+      </figure>
+    </div>
+  </header>
+  <div class="wrap badan-artikel">
     <div class="prose"><Content /></div>
-
+    <aside class="isi-kandungan" aria-label="Isi kandungan">
+      <strong>Dalam panduan ini</strong>
+      <ol>{bab.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      <a class="btn-wa" href={waLink(teksWa)} rel="nofollow">Tanya Iqbal di WhatsApp</a>
+    </aside>
+  </div>
+  <div class="wrap" style="max-width:980px">
     {stokModel.length > 0 && (
       <section>
-        <h2>Stok {nama} recon yang ada sekarang</h2>
-        <p>Harga di bawah ialah harga stok Iqbal di showroom {site.syarikat}, {site.lokasi}. Tekan kereta untuk gambar penuh, spesifikasi dan kalkulator loan.</p>
+        <p class="kening" style="margin-top:40px">Ada di showroom</p>
+        <h2 style="margin-top:.3em">Stok {nama} recon sekarang</h2>
+        <p>Harga stok Iqbal di showroom {site.syarikat}, {site.lokasi}. Tekan kereta untuk semua gambar, spesifikasi dan kalkulator loan.</p>
         <div class="grid">{stokModel.map((k, i) => <KadKereta k={k} eager={i < 1} />)}</div>
       </section>
     )}
-
     <div class="cta-artikel">
-      <p><strong>Nak harga terkini atau semak kelayakan loan?</strong> WhatsApp Iqbal, ejen jualan {site.syarikat}. Boleh datang tengok kereta di showroom {site.lokasi}.</p>
+      <p><strong>Nak harga terkini atau semak kelayakan loan?</strong></p>
+      <p>WhatsApp Iqbal, ejen jualan {site.syarikat}. Boleh datang tengok kereta di showroom {site.lokasi}.</p>
       <a class="btn-wa" href={waLink(teksWa)} rel="nofollow">WhatsApp Iqbal</a>
       <a class="btn-garis" href="/#semak-loan">Semak kelayakan loan</a>
     </div>
-
     {d.faq.length > 0 && <Faq senarai={d.faq} />}
-
+    {lainPanduan.length > 0 && (
+      <section>
+        <h2>Panduan lain</h2>
+        <div class="panduan-grid">{lainPanduan.map((x) => (
+          <a class="kad-panduan" href={`/panduan/${x.id}/`}>
+            <Image src={x.data.thumbnail ?? x.data.gambar} alt={x.data.tajuk} widths={[480, 800]} sizes="(max-width: 700px) 92vw, 300px" format="webp" quality={72} />
+            <div><small>{x.data.kategori}</small><h3>{x.data.tajuk}</h3></div>
+          </a>))}
+        </div>
+      </section>
+    )}
     {lain.length > 0 && (
       <section>
         <h2>{stokModel.length ? 'Stok lain' : 'Stok kereta recon sekarang'}</h2>
@@ -62,5 +91,13 @@ const schema = [
       </section>
     )}
     <p class="kecil cara-tulis">Cara kami menulis: harga pasaran dalam panduan ini diambil dari iklan awam dan laman rasmi pada tarikh yang dinyatakan di bahagian Sumber. Harga iklan ialah harga minta, bukan harga akhir. Semak semula sebelum membuat keputusan.</p>
-  </article>
+  </div>
 </Base>
+<script is:inline>
+(function () {
+  var l = document.querySelectorAll('.isi-kandungan a[href^="#"]'); if (!l.length || !('IntersectionObserver' in window)) return;
+  var m = {}; l.forEach(function (a) { m[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { l.forEach(function (a) { a.classList.remove('aktif'); }); var a = m[e.target.id]; if (a) a.classList.add('aktif'); } }); }, { rootMargin: '-20% 0px -70% 0px' });
+  Object.keys(m).forEach(function (id) { var h = document.getElementById(id); if (h) io.observe(h); });
+})();
+</script>

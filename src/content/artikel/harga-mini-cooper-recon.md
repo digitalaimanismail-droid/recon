@@ -3,6 +3,13 @@ tajuk: "Harga Mini Cooper S Recon 2026: Ikut Tahun dan Model"
 deskripsi: "Harga Mini Cooper S recon Disember 2026: unit 2021 hingga 2023 sekitar RM129k hingga RM159k, 2024 dari RM165k. Mini Cooper S baru RM279,888. Bulanan dan tips."
 model: mini-cooper
 terbit: 2026-12-09
+label: "Harga Mini Cooper S Recon"
+chip: "RM129k hingga RM202k"
+gambar: ../../assets/panduan/mini-1.jpg
+gambarAlt: "Mini Cooper S merah dalam showroom"
+kredit: "Foto: Pexels"
+thumbnail: ../../assets/panduan/thumb-harga-mini-cooper-recon.jpg
+susunan: 5
 faq:
   - q: "Berapa harga Mini Cooper S recon?"
     a: "Pada Disember 2026, Mini Cooper S recon tahun 2021 hingga 2023 diiklankan sekitar RM129,000 hingga RM159,000 di Mudah, dan unit 2024 sekitar RM165,000 hingga RM202,000 bergantung pada model dan bilangan pintu."
@@ -43,6 +50,9 @@ Harga Mini Cooper S recon bergantung pada tahun, generasi (F56 atau F66), bilang
 
 Harga iklan ialah harga minta. Edisi khas seperti JCW, Resolute dan convertible biasanya lebih tinggi daripada Cooper S biasa.
 
+![Mini Cooper S merah dengan lampu belakang Union Jack](../../assets/panduan/mini-2.jpg)
+*Lampu belakang corak Union Jack pada Mini Cooper S. Foto: Pexels*
+
 ## Berapa bulanan Mini Cooper S recon?
 
 Untuk Mini Cooper S RM150,000, anggaran bulanan ialah **RM1,900** dengan deposit 10%, kadar rata 2.6% dan tempoh 7 tahun.
@@ -68,6 +78,9 @@ Mini recon lebih berbaloi jika anda mahu Cooper S pada harga sekitar separuh har
 ## Berapa kos tahunan Mini Cooper S?
 
 Untuk Cooper S baru, paultan menganggarkan cukai jalan sekitar RM379 setahun dan insurans komprehensif sekitar RM7,590 setahun pada NCD 0%. Insurans unit recon biasanya lebih rendah kerana nilai pasaran lebih rendah, tetapi ia bergantung pada nilai yang diinsuranskan dan NCD anda.
+
+![Mini Cooper S hitam diletakkan di tepi jalan](../../assets/panduan/mini-3.jpg)
+*Mini Cooper S. Semak tayar run-flat dan gearbox semasa pandu uji. Foto: Pexels*
 
 ## Apa yang perlu disemak bila beli Mini recon?
 
