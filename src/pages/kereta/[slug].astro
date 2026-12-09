@@ -1,0 +1,65 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import site from '../../site.config.mjs';
+import { semuaKereta, namaModel, rm, km, labelStatus, waLink } from '../../lib/kereta';
+
+export async function getStaticPaths() {
+  const list = await semuaKereta();
+  return list.map((k) => ({ params: { slug: k.id }, props: { k } }));
+}
+const { k } = Astro.props;
+const d = k.data;
+const { Content } = await render(k);
+const url = new URL(`/kereta/${k.id}/`, site.url).href;
+const og = await getImage({ src: d.gambar[0], width: 1200, format: 'jpg', quality: 75 });
+const spek = [
+  ['Model', namaModel(d.model)], ['Tahun dibuat', d.tahun], ['Tahun daftar', d.tahunDaftar ?? (d.tahun ? 'Belum daftar (unreg)' : undefined)],
+  ['Mileage', km(d.mileage)], ['Gred lelong', d.gred], ['Enjin', d.enjin], ['Warna', d.warna], ['Status', labelStatus[d.status]],
+].filter(([, v]) => v);
+const teksWa = `Salam, saya berminat dengan ${d.tajuk}. ${url}`;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Car', name: d.tajuk, url, image: new URL(og.src, site.url).href,
+  brand: { '@type': 'Brand', name: namaModel(d.model).split(' ')[0] },
+  ...(d.tahun ? { vehicleModelDate: String(d.tahun) } : {}),
+  ...(d.mileage ? { mileageFromOdometer: { '@type': 'QuantitativeValue', value: d.mileage, unitCode: 'KMT' } } : {}),
+  ...(d.warna ? { color: d.warna } : {}),
+  itemCondition: 'https://schema.org/UsedCondition',
+  ...(d.harga ? { offers: { '@type': 'Offer', price: d.harga, priceCurrency: 'MYR', url,
+      availability: d.status === 'ada' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' } } : {}),
+};
+---
+<Base title={`${d.tajuk} recon ${site.lokasi}`} description={`${d.tajuk}${d.tahun ? ' ' + d.tahun : ''}, ${rm(d.harga)}. Lihat gambar, spesifikasi dan tanya terus melalui WhatsApp.`}
+  noindex={d.contoh} image={og.src} schema={[schema]}>
+  <div class="wrap">
+    <p class="crumb"><a href="/">Utama</a> › <a href={`/model/${d.model}/`}>{namaModel(d.model)}</a></p>
+    <h1>{d.tajuk}</h1>
+    {d.contoh && <p class="nota">Ini data contoh. Ganti dengan kereta sebenar.</p>}
+  </div>
+  <div class="galeri" aria-label="Gambar">
+    {d.gambar.map((g, i) => (
+      <Image src={g} alt={`${d.tajuk} gambar ${i + 1}`} widths={[480, 960, 1400]} sizes="(max-width: 900px) 92vw, 860px" format="webp" quality={72}
+        loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+    ))}
+  </div>
+  {d.gambar.length > 1 && <p class="wrap kecil">Leret ke tepi untuk {d.gambar.length} gambar.</p>}
+  <div class="wrap dua">
+    <div>
+      <p class="harga besar">{rm(d.harga)}</p>
+      <table class="spek">{spek.map(([a, b]) => <tr><th>{a}</th><td>{b}</td></tr>)}</table>
+      <div class="isi"><Content /></div>
+      {d.youtube && (
+        <a class="yt" href={`https://www.youtube.com/watch?v=${d.youtube}`} rel="nofollow">
+          <img src={`https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg`} alt={`Video ${d.tajuk}`} loading="lazy" width="480" height="360">
+          <span>▶ Tonton video</span>
+        </a>
+      )}
+    </div>
+    <aside class="cta">
+      <a class="btn-wa" href={waLink(teksWa)} rel="nofollow">WhatsApp tentang kereta ini</a>
+      <p class="kecil">Tanya harga, jadual lihat kereta atau pinjaman.</p>
+    </aside>
+  </div>
+  <a class="wa-lekat btn-wa" href={waLink(teksWa)} rel="nofollow">WhatsApp</a>
+</Base>

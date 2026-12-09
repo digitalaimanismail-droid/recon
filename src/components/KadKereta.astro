@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import { rm, km, labelStatus, type Kereta } from '../lib/kereta';
+interface Props { k: Kereta; eager?: boolean }
+const { k, eager = false } = Astro.props;
+const d = k.data;
+---
+<a class="kad" href={`/kereta/${k.id}/`}>
+  <div class="kad-img">
+    <Image src={d.gambar[0]} alt={d.tajuk} widths={[400, 700]} sizes="(max-width: 640px) 100vw, 360px" format="webp" quality={72}
+      loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+    <span class={`lencana ${d.status}`}>{labelStatus[d.status]}</span>
+  </div>
+  <div class="kad-isi">
+    <h3>{d.tajuk}</h3>
+    <p class="harga">{rm(d.harga)}</p>
+    <p class="meta">{[d.tahun, km(d.mileage), d.gred && `Gred ${d.gred}`].filter(Boolean).join(' · ')}</p>
+  </div>
+</a>

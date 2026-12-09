@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import KadKereta from '../components/KadKereta.astro';
+import site from '../site.config.mjs';
+import { semuaKereta, waLink } from '../lib/kereta';
+const kereta = await semuaKereta();
+const kiraan = (slug: string) => kereta.filter((k) => k.data.model === slug && k.data.status !== 'terjual').length;
+---
+<Base title={site.tagline}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Kereta recon pilihan di {site.lokasi}</h1>
+      <p>Alphard, Vellfire, Mini Cooper, Mercedes C200 dan Civic Type R FL5. Lihat gambar dan spesifikasi, kemudian tanya terus melalui WhatsApp.</p>
+      <a class="btn-wa" href={waLink('Salam, saya nak tanya pasal stok kereta recon.')} rel="nofollow">Tanya stok di WhatsApp</a>
+    </div>
+  </section>
+
+  <section id="model" class="wrap">
+    <h2>Cari ikut model</h2>
+    <ul class="chips">
+      {site.model.map((m) => <li><a href={`/model/${m.slug}/`}>{m.nama} <span>{kiraan(m.slug)}</span></a></li>)}
+    </ul>
+  </section>
+
+  <section id="stok" class="wrap">
+    <h2>Stok terkini</h2>
+    {kereta.length === 0
+      ? <p>Stok sedang dikemas kini. <a href={waLink('Salam, ada stok apa sekarang?')} rel="nofollow">Tanya di WhatsApp</a>.</p>
+      : <div class="grid">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>}
+  </section>
+</Base>

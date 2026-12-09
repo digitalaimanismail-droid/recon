@@ -1,0 +1,62 @@
+---
+import site from '../site.config.mjs';
+import '../styles/global.css';
+import { waLink } from '../lib/kereta';
+
+interface Props { title: string; description?: string; noindex?: boolean; image?: string; schema?: object[] }
+const { title, description = site.description, noindex = false, image, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const fullTitle = Astro.url.pathname === '/' ? `${site.name}: ${site.tagline}` : `${title} | ${site.name}`;
+const ogImage = image ? new URL(image, site.url).href : undefined;
+const kedai = {
+  '@context': 'https://schema.org', '@type': 'AutoDealer', name: site.name, url: site.url + '/',
+  description: site.description, telephone: '+' + site.whatsapp,
+  address: { '@type': 'PostalAddress', streetAddress: site.alamat || undefined, addressLocality: 'Alor Setar', addressRegion: 'Kedah', addressCountry: 'MY' },
+  ...(site.mapsUrl ? { hasMap: site.mapsUrl } : {}),
+};
+---
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0f1b2d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={site.name}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  {ogImage && <meta property="og:image" content={ogImage}>}
+  <script type="application/ld+json" set:html={JSON.stringify(kedai)} />
+  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a href="/" class="logo">{site.name}</a>
+      <nav class="nav">
+        <a href="/#stok">Stok</a>
+        <a href="/#model">Model</a>
+        <a class="btn-wa sm" href={waLink('Salam, saya nak tanya pasal stok kereta recon.')} rel="nofollow">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>{site.name}</strong> · {site.lokasi}</p>
+      {site.alamat && <p>{site.alamat}</p>}
+      <p>
+        <a href={waLink('Salam, saya nak tanya pasal stok kereta recon.')} rel="nofollow">WhatsApp +{site.whatsapp}</a>
+        {site.mapsUrl && <> · <a href={site.mapsUrl} rel="nofollow">Google Maps</a></>}
+      </p>
+      <p class="kecil">Model: {site.model.map((m, i) => <>{i > 0 && ' · '}<a href={`/model/${m.slug}/`}>{m.nama}</a></>)}</p>
+    </div>
+  </footer>
+</body>
+</html>

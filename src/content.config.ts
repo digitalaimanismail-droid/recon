@@ -1,0 +1,28 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+import site from './site.config.mjs';
+
+const modelSlugs = site.model.map((m) => m.slug) as [string, ...string[]];
+
+const kereta = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/kereta' }),
+  schema: ({ image }) =>
+    z.object({
+      tajuk: z.string(),                         // cth "Toyota Alphard 2.5 SC"
+      model: z.enum(modelSlugs),
+      tahun: z.number().optional(),              // tahun dibuat
+      tahunDaftar: z.number().optional(),        // tahun daftar Malaysia (unreg = kosong)
+      mileage: z.number().optional(),            // km
+      gred: z.string().optional(),               // gred lelong, cth "4.5B"
+      enjin: z.string().optional(),
+      warna: z.string().optional(),
+      harga: z.number().optional(),              // RM. Kosong = "Tanya harga"
+      status: z.enum(['ada', 'tempah', 'terjual']).default('ada'),
+      contoh: z.boolean().default(false),        // true = data contoh, noindex
+      gambar: z.array(image()).min(1),
+      youtube: z.string().optional(),            // ID video YouTube sahaja
+      tarikh: z.coerce.date(),                   // tarikh masuk stok (susunan)
+    }),
+});
+
+export const collections = { kereta };
