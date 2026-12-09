@@ -47,7 +47,7 @@ const dp0 = Math.round(harga * 0.1);
     var p = harga - dp, fa = p * r / 100 * t, j = p + fa, b = Math.ceil(j / (t * 12));
     o('dpPct').textContent = Math.round(dp / harga * 100) + '% daripada harga';
     o('bulan').textContent = f(b); o('pinjam').textContent = f(p); o('faedah').textContent = f(fa); o('jumlah').textContent = f(j); o('ins').textContent = f(harga * 0.015 * (1 - ncd / 100));
-    var m = 'Salam, saya berminat dengan ' + d.tajuk + (d.tahun ? ' (' + d.tahun + ')' : '') + (d.ref ? ', ref ' + d.ref : '') + '.\n' +
+    var m = 'Salam Iqbal, saya berminat dengan ' + d.tajuk + (d.tahun ? ' (' + d.tahun + ')' : '') + (d.ref ? ', ref ' + d.ref : '') + '.\n' +
       'Harga: ' + f(harga) + '\nDeposit: ' + f(dp) + '\nTempoh: ' + t + ' tahun\nAnggaran bulanan: ' + f(b) + '\n' + d.url;
     o('wa').href = 'https://wa.me/' + d.wa + '?text=' + encodeURIComponent(m);
   }

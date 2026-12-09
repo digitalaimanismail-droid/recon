@@ -17,7 +17,7 @@ const ada = kereta.filter((k) => !k.data.contoh);
     <p class="crumb"><a href="/">Utama</a> › {m.nama}</p>
     <h1>{m.nama} recon di {site.lokasi}</h1>
     {kereta.length === 0
-      ? <p>Tiada stok {m.nama} sekarang. <a href={waLink(`Salam, saya cari ${m.nama} recon. Ada stok masuk tak lama lagi?`)} rel="nofollow">Tanya bila stok masuk</a>.</p>
+      ? <p>Tiada stok {m.nama} sekarang. <a href={waLink(`Salam Iqbal, saya cari ${m.nama} recon. Ada stok masuk tak lama lagi?`)} rel="nofollow">Tanya bila stok masuk</a>.</p>
       : <div class="grid">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>}
   </div>
 </Base>

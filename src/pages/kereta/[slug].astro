@@ -25,7 +25,7 @@ const spek = [
   ['Model', namaModel(d.model)], ['Tahun dibuat', d.tahun], ['Tahun daftar', d.tahunDaftar],
   ['Mileage', km(d.mileage)], ['Gred lelong', d.gred], ['Keadaan', d.keadaan], ['Enjin', d.enjin], ['Warna', d.warna], ['Status', labelStatus[d.status]], ['No. rujukan', d.ref],
 ].filter(([, v]) => v);
-const teksWa = `Salam, saya berminat dengan ${d.tajuk}. ${url}`;
+const teksWa = `Salam Iqbal, saya berminat dengan ${d.tajuk}. ${url}`;
 const schema = {
   '@context': 'https://schema.org', '@type': 'Car', name: d.tajuk, url, image: new URL(og.src, site.url).href,
   brand: { '@type': 'Brand', name: namaModel(d.model).split(' ')[0] },

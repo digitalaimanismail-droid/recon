@@ -60,7 +60,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
       <p class="kiraan"><span id="kira">Semua {kereta.length} kereta</span> <button type="reset" class="padam" hidden>✕ Kosongkan</button></p>
     </form>
     <div class="grid" id="senarai">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>
-    <p id="kosong" hidden>Tiada kereta yang sepadan. <a href={waLink('Salam, saya cari kereta recon. Boleh bantu carikan?')} rel="nofollow">Minta kami carikan di WhatsApp</a>.</p>
+    <p id="kosong" hidden>Tiada kereta yang sepadan. <a href={waLink('Salam Iqbal, saya cari kereta recon. Boleh bantu carikan?')} rel="nofollow">Minta kami carikan di WhatsApp</a>.</p>
   </section>
 
   <section class="jalur"><div class="wrap"><Proses /></div></section>

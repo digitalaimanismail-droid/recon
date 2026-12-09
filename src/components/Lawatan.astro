@@ -18,7 +18,7 @@ const { tajuk, ref, url } = Astro.props;
   f.onsubmit = function (e) {
     e.preventDefault(); var x = f.dataset;
     var tgl = new Date(f.tarikh.value + 'T00:00').toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    var m = 'Salam, saya ' + f.nama.value + '. Saya nak datang tengok ' + x.tajuk + (x.ref ? ' (ref ' + x.ref + ')' : '') + ' pada ' + tgl + ', jam ' + f.masa.value + '. Boleh sahkan?\n' + x.url;
+    var m = 'Salam Iqbal, saya ' + f.nama.value + '. Saya nak datang tengok ' + x.tajuk + (x.ref ? ' (ref ' + x.ref + ')' : '') + ' pada ' + tgl + ', jam ' + f.masa.value + '. Boleh sahkan?\n' + x.url;
     location.href = 'https://wa.me/' + x.wa + '?text=' + encodeURIComponent(m);
   };
 })();

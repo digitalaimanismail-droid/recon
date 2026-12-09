@@ -6,11 +6,11 @@ const tel = '0' + site.whatsapp.slice(2);
 <section id="tentang" class="tentang">
   <div class="wrap tentang-in">
     <div>
-      <h2>{site.syarikat ?? site.name}</h2>
-      <p>Pengedar kereta recon dan terpakai di {site.lokasi}. Loan penuh boleh diuruskan, deposit rendah dan harga telus, untuk pembeli di seluruh Semenanjung.</p>
-      <p>📍 {site.alamat || site.lokasi}</p>
+      <h2>Jumpa {site.ejen} di showroom</h2>
+      <p>{site.ejen} ialah ejen jualan untuk <strong>{site.syarikat}</strong>, showroom kereta recon dan terpakai di {site.lokasi}. Bila sampai, minta jumpa {site.ejen}. Lebih baik WhatsApp dulu supaya kereta yang anda minat disediakan.</p>
+      <p>📍 Showroom {site.syarikat}, {site.alamat || site.lokasi}</p>
       <p>📞 <a href={`tel:+${site.whatsapp}`}>{tel}</a></p>
-      <p>💬 <a href={waLink('Salam, saya nak tanya pasal stok kereta.')} rel="nofollow">WhatsApp kami</a></p>
+      <p>💬 <a href={waLink('Salam Iqbal, saya nak tanya pasal stok kereta.')} rel="nofollow">WhatsApp {site.ejen}</a></p>
     </div>
     {site.mapsUrl && (
       <iframe class="peta" title="Lokasi kedai" loading="lazy" referrerpolicy="no-referrer-when-downgrade"

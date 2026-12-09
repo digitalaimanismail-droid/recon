@@ -1,12 +1,13 @@
 // Tukar semua nilai di sini sebelum laman dilancarkan.
 export default {
-  name: 'Edaran Idaman Suri',
-  tagline: 'Kereta recon pilihan di Alor Setar',
+  name: 'Iqbal Recon',
+  ejen: 'Iqbal',
+  tagline: 'Kereta recon premium di Alor Setar',
   description: 'Stok kereta recon di Alor Setar: Vellfire, Civic Type R FL5, Mercedes C200, Stepwagon, Voxy, Porsche Macan dan lagi. Lihat gambar, spesifikasi dan tanya terus melalui WhatsApp.',
   url: 'https://iqbal-recon.pages.dev', // tukar ke domain sebenar bila ada
   lokasi: 'Alor Setar, Kedah',
   alamat: '',                          // TUKAR: alamat penuh kedai (untuk Google)
-  syarikat: 'Edaran Idaman Suri Sdn Bhd',
+  syarikat: 'Edaran Idaman Suri Sdn Bhd',   // Iqbal ialah ejen jualan untuk syarikat ini (showroom)
   whatsapp: '60134107845',             // format 60xxxxxxxxx tanpa + atau -
   mapsUrl: 'https://maps.google.com/?q=39X6%2B6W+Alor+Setar,+Kedah', // tukar ke pautan Google Business Profile bila siap
   // Model fokus. slug dipakai untuk URL /model/<slug>/

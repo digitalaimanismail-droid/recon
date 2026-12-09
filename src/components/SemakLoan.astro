@@ -29,7 +29,7 @@ const kereta = (await semuaKereta()).filter((k) => k.data.status !== 'terjual');
   var rm = function (v) { return v ? 'RM ' + (+v).toLocaleString('en-MY') : '-'; };
   f.onsubmit = function (e) {
     e.preventDefault();
-    var m = 'Salam, saya nak semak kelayakan loan.\nNama: ' + f.nama.value + '\nGaji bersih: ' + rm(f.gaji.value) +
+    var m = 'Salam Iqbal, saya nak semak kelayakan loan.\nNama: ' + f.nama.value + '\nGaji bersih: ' + rm(f.gaji.value) +
       '\nKomitmen bulanan: ' + rm(f.komit.value) + '\nDeposit: ' + rm(f.dp.value) + '\nKereta: ' + (f.kereta.value || 'Belum pasti');
     location.href = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(m);
   };
