@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import KadKereta from '../components/KadKereta.astro';
 import Tentang from '../components/Tentang.astro';
@@ -8,6 +9,7 @@ import Faq from '../components/Faq.astro';
 import site from '../site.config.mjs';
 import { semuaKereta, waLink, namaModel, bulanan, rm } from '../lib/kereta';
 import { faqKedai } from '../lib/faq';
+const panduan = (await getCollection('artikel')).filter((a) => !a.data.draf);
 const kereta = await semuaKereta();
 const ada = kereta.filter((k) => k.data.status === 'ada');
 const kiraan = (slug: string) => kereta.filter((k) => k.data.model === slug && k.data.status !== 'terjual').length;
@@ -74,6 +76,12 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
       <li><strong>🚚 Hantar ke rumah</strong><span>Penghantaran ke seluruh Malaysia, urusan boleh dibuat dari jauh.</span></li>
     </ul>
   </section>
+  {panduan.length > 0 && (
+    <section class="wrap" id="panduan">
+      <h2>Panduan harga kereta recon</h2>
+      <ul class="senarai-artikel">{panduan.map((a) => <li><a href={`/panduan/${a.id}/`}><strong>{a.data.tajuk}</strong></a></li>)}</ul>
+    </section>
+  )}
   <div class="wrap"><Faq senarai={faqKedai} /></div>
   <Tentang />
 </Base>

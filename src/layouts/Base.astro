@@ -42,6 +42,7 @@ const kedai = {
       <nav class="nav">
         <a href="/#stok">Stok</a>
         <a href="/#semak-loan">Semak loan</a>
+        <a href="/panduan/">Panduan</a>
         <a href="/#tentang">Tentang</a>
         <a class="btn-wa sm" href={waLink('Salam Iqbal, saya nak tanya pasal stok kereta recon.')} rel="nofollow">WhatsApp</a>
       </nav>
@@ -61,6 +62,7 @@ const kedai = {
         <a href={waLink('Salam Iqbal, saya nak tanya pasal stok kereta recon.')} rel="nofollow">WhatsApp +{site.whatsapp}</a>
         {site.mapsUrl && <> · <a href={site.mapsUrl} rel="nofollow">Google Maps</a></>}
       </p>
+      <p class="kecil"><a href="/panduan/">Panduan harga kereta recon</a></p>
       <p class="kecil">Model: {site.model.map((m, i) => <>{i > 0 && ' · '}<a href={`/model/${m.slug}/`}>{m.nama}</a></>)}</p>
     </div>
   </footer>

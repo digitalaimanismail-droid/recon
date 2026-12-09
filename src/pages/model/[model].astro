@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import KadKereta from '../../components/KadKereta.astro';
 import site from '../../site.config.mjs';
@@ -9,6 +10,7 @@ export function getStaticPaths() {
 }
 const { m } = Astro.props;
 const kereta = (await semuaKereta()).filter((k) => k.data.model === m.slug);
+const panduan = (await getCollection('artikel')).find((a) => !a.data.draf && a.data.model === m.slug);
 const ada = kereta.filter((k) => !k.data.contoh);
 ---
 <Base title={`${m.nama} recon ${site.lokasi}`} description={`Stok ${m.nama} recon di ${site.lokasi}. Lihat gambar, mileage dan gred, kemudian tanya harga terus melalui WhatsApp.`}
@@ -19,5 +21,6 @@ const ada = kereta.filter((k) => !k.data.contoh);
     {kereta.length === 0
       ? <p>Tiada stok {m.nama} sekarang. <a href={waLink(`Salam Iqbal, saya cari ${m.nama} recon. Ada stok masuk tak lama lagi?`)} rel="nofollow">Tanya bila stok masuk</a>.</p>
       : <div class="grid">{kereta.map((k, i) => <KadKereta k={k} eager={i < 2} />)}</div>}
+    {panduan && <p class="pautan-panduan">📘 <a href={`/panduan/${panduan.id}/`}>{panduan.data.tajuk}</a></p>}
   </div>
 </Base>

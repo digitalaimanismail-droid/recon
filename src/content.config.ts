@@ -27,4 +27,17 @@ const kereta = defineCollection({
     }),
 });
 
-export const collections = { kereta };
+const artikel = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/artikel' }),
+  schema: z.object({
+    tajuk: z.string(),                           // H1 + title
+    deskripsi: z.string().max(170),
+    model: z.enum(modelSlugs).optional(),        // stok berkaitan
+    terbit: z.coerce.date(),
+    kemaskini: z.coerce.date().optional(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    draf: z.boolean().default(false),
+  }),
+});
+
+export const collections = { kereta, artikel };
