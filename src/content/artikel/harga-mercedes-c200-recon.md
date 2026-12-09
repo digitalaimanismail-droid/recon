@@ -90,7 +90,7 @@ Semak dokumen dan keadaan elektrik dengan teliti kerana C200 W206 banyak bergant
 - Harga termasuk cukai jalan, insurans dan nombor plat?
 - Di mana boleh servis kereta ini selepas beli?
 
-**Baca juga:** [Harga Mini Cooper recon](/panduan/harga-mini-cooper-recon/)
+**Baca juga:** [C200 W206 vs W205](/panduan/mercedes-c200-w206-vs-w205/), [Harga Mini Cooper recon](/panduan/harga-mini-cooper-recon/)
 
 ## Sumber
 

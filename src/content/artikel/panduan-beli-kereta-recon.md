@@ -151,7 +151,7 @@ Selain harga kereta, sediakan bajet untuk insurans, cukai jalan dan yuran urusan
 - Harga sudah termasuk insurans, cukai jalan, nombor plat dan yuran?
 - Jika loan tidak lulus, deposit dipulangkan penuh?
 
-**Baca juga:** [Harga Vellfire recon](/panduan/harga-vellfire-recon/), [Harga Civic Type R FL5 recon](/panduan/harga-civic-type-r-fl5-recon/), [Harga Mercedes C200 recon](/panduan/harga-mercedes-c200-recon/)
+**Baca juga:** [Apa maksud gred lelong](/panduan/gred-lelong-kereta-recon/), [Kereta recon atau terpakai tempatan](/panduan/kereta-recon-atau-terpakai/), [Harga Vellfire recon](/panduan/harga-vellfire-recon/), [Harga Civic Type R FL5 recon](/panduan/harga-civic-type-r-fl5-recon/), [Harga Mercedes C200 recon](/panduan/harga-mercedes-c200-recon/)
 
 ## Sumber
 

@@ -54,7 +54,11 @@ const kedai = {
     </div>
   </header>
   <nav class="menu-telefon" id="menu-telefon" hidden aria-label="Menu">
-    <a href="/">Home</a><a href="/kereta/">Senarai Kereta</a><a href="/panduan/">Panduan</a><a href="/semak-loan/">Semak Kelayakan Loan</a><a href="/hubungi/">Hubungi Kami</a>
+    <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
+    <a href="/kereta/" aria-current={Astro.url.pathname.startsWith('/kereta/') ? 'page' : undefined}>Senarai Kereta</a>
+    <a href="/panduan/" aria-current={Astro.url.pathname.startsWith('/panduan/') ? 'page' : undefined}>Panduan</a>
+    <a href="/semak-loan/" aria-current={Astro.url.pathname.startsWith('/semak-loan/') ? 'page' : undefined}>Semak Kelayakan Loan</a>
+    <a href="/hubungi/">Hubungi Kami</a>
   </nav>
   <main><slot /></main>
   <nav class="bar-bawah" aria-label="Hubungi">

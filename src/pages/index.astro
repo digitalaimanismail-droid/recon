@@ -80,13 +80,14 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
           <p>Harga pasaran ikut tahun, kos memiliki dan senarai semak, dengan sumber bertarikh. Sesuai untuk pembeli kali pertama.</p>
         </div>
         <div class="panduan-grid">
-          {panduan.map((a, i) => (
+          {panduan.slice(0, 7).map((a, i) => (
             <a class={`kad-panduan naik${i === 0 && a.data.susunan === 0 ? ' utama' : ''}`} href={`/panduan/${a.id}/`}>
               <Image src={a.data.thumbnail ?? a.data.gambar} alt={a.data.tajuk} widths={[480, 800]} sizes="(max-width: 700px) 92vw, 380px" format="webp" quality={72} />
               <div><small>{a.data.kategori}</small><h3>{a.data.tajuk}</h3><p>{a.data.deskripsi}</p></div>
             </a>
           ))}
         </div>
+        <p style="text-align:center;margin:34px 0 0"><a class="btn btn-emas" href="/panduan/">Lihat semua {panduan.length} panduan</a></p>
       </div>
     </section>
   )}

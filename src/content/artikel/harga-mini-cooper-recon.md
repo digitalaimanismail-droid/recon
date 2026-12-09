@@ -98,7 +98,7 @@ Untuk Cooper S baru, paultan menganggarkan cukai jalan sekitar RM379 setahun dan
 - Harga termasuk cukai jalan, insurans dan nombor plat?
 - Di mana boleh servis kereta ini selepas beli?
 
-**Baca juga:** [Harga Mercedes C200 recon](/panduan/harga-mercedes-c200-recon/)
+**Baca juga:** [Harga Mini Countryman](/panduan/harga-mini-countryman/), [Harga Mercedes C200 recon](/panduan/harga-mercedes-c200-recon/)
 
 ## Sumber
 

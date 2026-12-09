@@ -5,21 +5,28 @@ import Base from '../../layouts/Base.astro';
 import site from '../../site.config.mjs';
 
 const list = (await getCollection('artikel')).filter((a) => !a.data.draf).sort((a, b) => a.data.susunan - b.data.susunan);
+const susunKat = ['Panduan pembeli', 'Soalan lazim', 'Banding model', 'Panduan harga'];
+const kat = [...new Set(list.map((a) => a.data.kategori))].sort((a, b) => (susunKat.indexOf(a) + 99) % 99 - (susunKat.indexOf(b) + 99) % 99);
+const slug = (k: string) => k.toLowerCase().replace(/\s+/g, '-');
 ---
-<Base title="Panduan beli kereta recon dan harga ikut model" description="Pusat rujukan pembeli kereta recon: harga pasaran ikut tahun untuk Alphard, Vellfire, Civic Type R FL5, Mercedes C200 dan Mini Cooper S, dengan bulanan dan senarai semak.">
+<Base title="Panduan kereta recon: harga, perbandingan dan soalan lazim" description="Pusat rujukan pembeli kereta recon: harga pasaran ikut tahun, perbandingan model, road tax, gred lelong dan soalan lazim, dengan sumber bertarikh.">
   <header class="artikel-kepala" style="padding-bottom:50px">
     <div class="wrap">
       <p class="crumb"><a href="/">Utama</a> › Panduan</p>
       <p class="kening" style="margin-top:22px">Pusat rujukan pembeli</p>
       <h1>Panduan beli kereta recon</h1>
-      <p class="hero-sub">Harga pasaran ikut tahun, anggaran bulanan, kos memiliki dan perkara yang patut disemak sebelum beli. Disediakan oleh {site.name}, {site.lokasi}, dengan sumber bertarikh.</p>
+      <p class="hero-sub">{list.length} panduan tentang harga pasaran ikut tahun, perbandingan model, kos memiliki dan soalan lazim pembeli kereta recon. Disediakan oleh {site.name}, {site.lokasi}, dengan sumber bertarikh.</p>
     </div>
   </header>
   <section class="seksyen">
     <div class="wrap">
-      <div class="panduan-grid">
+      <nav class="tapis-panduan" aria-label="Tapis ikut kategori">
+        <a href="#semua" data-k="semua" aria-pressed="true">Semua <b>{list.length}</b></a>
+        {kat.map((k) => <a href={`#${slug(k)}`} data-k={slug(k)} aria-pressed="false">{k} <b>{list.filter((a) => a.data.kategori === k).length}</b></a>)}
+      </nav>
+      <div class="panduan-grid" id="senarai-panduan">
         {list.map((a, i) => (
-          <a class={`kad-panduan${i === 0 && a.data.susunan === 0 ? ' utama' : ''}`} href={`/panduan/${a.id}/`}>
+          <a class={`kad-panduan${i === 0 && a.data.susunan === 0 ? ' utama' : ''}`} data-k={slug(a.data.kategori)} href={`/panduan/${a.id}/`}>
             <Image src={a.data.thumbnail ?? a.data.gambar} alt={a.data.tajuk} widths={[480, 800, 1100]} sizes="(max-width: 700px) 92vw, 380px" format="webp" quality={72} loading={i < 3 ? 'eager' : 'lazy'} />
             <div><small>{a.data.kategori}</small><h3>{a.data.tajuk}</h3><p>{a.data.deskripsi}</p></div>
           </a>
@@ -27,4 +34,17 @@ const list = (await getCollection('artikel')).filter((a) => !a.data.draf).sort((
       </div>
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      var chips = document.querySelectorAll('.tapis-panduan a'), kad = document.querySelectorAll('#senarai-panduan .kad-panduan');
+      function tapis(k) {
+        if (!document.querySelector('.tapis-panduan a[data-k="' + k + '"]')) k = 'semua';
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.k === k ? 'true' : 'false'); });
+        kad.forEach(function (d) { d.hidden = k !== 'semua' && d.dataset.k !== k; d.classList.toggle('utama', k === 'semua' && d === kad[0] && d.dataset.utama === '1'); });
+      }
+      kad.forEach(function (d) { d.dataset.utama = d.classList.contains('utama') ? '1' : '0'; });
+      chips.forEach(function (c) { c.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', '#' + c.dataset.k); tapis(c.dataset.k); }); });
+      tapis(location.hash.slice(1) || 'semua');
+    })();
+  </script>
 </Base>

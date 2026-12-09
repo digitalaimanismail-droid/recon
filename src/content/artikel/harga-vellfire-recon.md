@@ -92,7 +92,7 @@ Masalah yang paling kerap disebut ialah pintu gelangsar elektrik dan bateri 12V.
 - Harga termasuk cukai jalan, insurans dan nombor plat?
 - Berapa lama proses loan dan penghantaran?
 
-**Baca juga:** [Harga Alphard recon](/panduan/harga-alphard-recon/)
+**Baca juga:** [Alphard vs Vellfire: apa beza?](/panduan/beza-alphard-vellfire/), [Vellfire 2018](/panduan/vellfire-2018/), [Road tax Vellfire dan Alphard](/panduan/road-tax-vellfire-alphard/), [Harga Alphard recon](/panduan/harga-alphard-recon/)
 
 ## Sumber
 

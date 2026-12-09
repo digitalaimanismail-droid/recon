@@ -67,12 +67,12 @@ Kereta prestasi tinggi kadang-kadang dinilai lebih ketat oleh bank. Semak kelaya
 
 ## Apa spesifikasi utama Civic Type R FL5?
 
-FL5 menggunakan enjin 2.0 liter VTEC Turbo dengan 330 PS dan 420 Nm, dipadankan dengan gearbox manual 6 kelajuan dan pacuan roda depan (paultan, September 2023).
+FL5 menggunakan enjin 2.0 liter VTEC Turbo dengan 330 PS (spesifikasi Jepun, unit rasmi Malaysia 319 PS) dan 420 Nm, dipadankan dengan gearbox manual 6 kelajuan dan pacuan roda depan (paultan, September 2023).
 
 | Perkara | FL5 |
 |---|---|
 | Enjin | 2.0 liter VTEC Turbo |
-| Kuasa | 330 PS |
+| Kuasa | 330 PS (Jepun), 319 PS (unit rasmi Malaysia) |
 | Tork | 420 Nm |
 | Gearbox | Manual 6 kelajuan |
 | Pacuan | Roda depan |
@@ -98,11 +98,11 @@ Untuk kereta prestasi, sejarah pemanduan lebih penting daripada rupa luaran. Sem
 - Harga termasuk cukai jalan, insurans dan nombor plat?
 - Boleh pandu uji sebelum bayar deposit?
 
-**Baca juga:** [Harga Mercedes C200 recon](/panduan/harga-mercedes-c200-recon/)
+**Baca juga:** [Berapa horsepower Civic Type R FL5?](/panduan/horsepower-civic-type-r-fl5/), [Harga Mercedes C200 recon](/panduan/harga-mercedes-c200-recon/)
 
 ## Sumber
 
-- [2023 Honda Civic Type R FL5 launched in Malaysia (27 Sep 2023)](https://paultan.org/2023/09/27/2023-honda-civic-type-r-fl5-launched-in-malaysia-2-0t-330-ps-420-nm-6mt-sensing-connect-rm400k/), 330 PS, 420 Nm, manual 6 kelajuan, harga sekitar RM400k (disemak 9 Disember 2026)
+- [2023 Honda Civic Type R FL5 launched in Malaysia (27 Sep 2023)](https://paultan.org/2023/09/27/2023-honda-civic-type-r-fl5-launched-in-malaysia-2-0t-330-ps-420-nm-6mt-sensing-connect-rm400k/), 330 PS spesifikasi Jepun dan 319 PS unit Malaysia, 420 Nm, manual 6 kelajuan, harga sekitar RM400k (disemak 9 Disember 2026)
 - [2023 Honda Civic Type R (FL5) debuts in Malaysia, carlist.my (Sep 2023)](https://www.carlist.my/news/2023-honda-civic-type-r-fl5-debuts-in-malaysia-featuring-319ps-420nm-6mt-priced-at-rm-399-900-132781/132781/), harga RM399,900 (disemak 9 Disember 2026)
 - [Iklan Mudah: 2025 Civic Type R FL5 gred 5A](https://www.mudah.my/2025-honda-civic-2-0-type-r-fl5-m-grade-5a-116413508.htm), RM262,000 dan 20 iklan serupa 2025 antara RM257,000 hingga RM265,000 (disemak 9 Disember 2026)
 - [Iklan Mudah: 2024 Civic Type R FL5 gred 5A](https://www.mudah.my/2024-honda-civic-2-0-type-r-fl5-m-grade-5a-116413474.htm), RM240,000 (disemak 9 Disember 2026)
