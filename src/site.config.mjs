@@ -1,13 +1,14 @@
 // Tukar semua nilai di sini sebelum laman dilancarkan.
 export default {
-  name: 'Nama Kedai Recon',          // TUKAR: nama kedai
+  name: 'Edaran Idaman Suri',
   tagline: 'Kereta recon pilihan di Alor Setar',
   description: 'Stok kereta recon di Alor Setar: Vellfire, Civic Type R FL5, Mercedes C200, Stepwagon, Voxy, Porsche Macan dan lagi. Lihat gambar, spesifikasi dan tanya terus melalui WhatsApp.',
   url: 'https://contoh.com',          // TUKAR: domain sebenar
   lokasi: 'Alor Setar, Kedah',
   alamat: '',                          // TUKAR: alamat penuh kedai (untuk Google)
-  whatsapp: '60123456789',             // TUKAR: nombor WhatsApp, format 60xxxxxxxxx tanpa + atau -
-  mapsUrl: '',                         // TUKAR: pautan Google Maps / Google Business Profile
+  syarikat: 'Edaran Idaman Suri Sdn Bhd',
+  whatsapp: '60134107845',             // format 60xxxxxxxxx tanpa + atau -
+  mapsUrl: 'https://maps.google.com/?q=39X6%2B6W+Alor+Setar,+Kedah', // tukar ke pautan Google Business Profile bila siap
   // Model fokus. slug dipakai untuk URL /model/<slug>/
   model: [
     { slug: 'alphard', nama: 'Toyota Alphard' },
