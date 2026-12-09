@@ -10,7 +10,7 @@ const kiraan = (slug: string) => kereta.filter((k) => k.data.model === slug && k
   <section class="hero">
     <div class="wrap">
       <h1>Kereta recon pilihan di {site.lokasi}</h1>
-      <p>Alphard, Vellfire, Mini Cooper, Mercedes C200 dan Civic Type R FL5. Lihat gambar dan spesifikasi, kemudian tanya terus melalui WhatsApp.</p>
+      <p>{kereta.filter((k) => k.data.status === 'ada').length} kereta sedia untuk dilihat. Semak gambar, mileage dan gred, kemudian tanya terus melalui WhatsApp.</p>
       <a class="btn-wa" href={waLink('Salam, saya nak tanya pasal stok kereta recon.')} rel="nofollow">Tanya stok di WhatsApp</a>
     </div>
   </section>
@@ -18,7 +18,7 @@ const kiraan = (slug: string) => kereta.filter((k) => k.data.model === slug && k
   <section id="model" class="wrap">
     <h2>Cari ikut model</h2>
     <ul class="chips">
-      {site.model.map((m) => <li><a href={`/model/${m.slug}/`}>{m.nama} <span>{kiraan(m.slug)}</span></a></li>)}
+      {site.model.filter((m) => kiraan(m.slug) > 0).map((m) => <li><a href={`/model/${m.slug}/`}>{m.nama} <span>{kiraan(m.slug)}</span></a></li>)}
     </ul>
   </section>
 

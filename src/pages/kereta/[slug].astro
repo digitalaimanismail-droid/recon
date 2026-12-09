@@ -15,8 +15,8 @@ const { Content } = await render(k);
 const url = new URL(`/kereta/${k.id}/`, site.url).href;
 const og = await getImage({ src: d.gambar[0], width: 1200, format: 'jpg', quality: 75 });
 const spek = [
-  ['Model', namaModel(d.model)], ['Tahun dibuat', d.tahun], ['Tahun daftar', d.tahunDaftar ?? (d.tahun ? 'Belum daftar (unreg)' : undefined)],
-  ['Mileage', km(d.mileage)], ['Gred lelong', d.gred], ['Enjin', d.enjin], ['Warna', d.warna], ['Status', labelStatus[d.status]],
+  ['Model', namaModel(d.model)], ['Tahun dibuat', d.tahun], ['Tahun daftar', d.tahunDaftar],
+  ['Mileage', km(d.mileage)], ['Gred lelong', d.gred], ['Keadaan', d.keadaan], ['Enjin', d.enjin], ['Warna', d.warna], ['Status', labelStatus[d.status]], ['No. rujukan', d.ref],
 ].filter(([, v]) => v);
 const teksWa = `Salam, saya berminat dengan ${d.tajuk}. ${url}`;
 const schema = {
@@ -39,7 +39,7 @@ const schema = {
   </div>
   <div class="galeri" aria-label="Gambar">
     {d.gambar.map((g, i) => (
-      <Image src={g} alt={`${d.tajuk} gambar ${i + 1}`} widths={[480, 960, 1400]} sizes="(max-width: 900px) 92vw, 860px" format="webp" quality={72}
+      <Image src={g} alt={`${d.tajuk} gambar ${i + 1}`} widths={[420, 640, 900]} sizes="(max-width: 640px) 80vw, 420px" format="webp" quality={72}
         loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
     ))}
   </div>

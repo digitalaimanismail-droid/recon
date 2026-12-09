@@ -10,11 +10,13 @@ const kereta = defineCollection({
     z.object({
       tajuk: z.string(),                         // cth "Toyota Alphard 2.5 SC"
       model: z.enum(modelSlugs),
+      ref: z.string().optional(),                // no. rujukan stok
       tahun: z.number().optional(),              // tahun dibuat
       tahunDaftar: z.number().optional(),        // tahun daftar Malaysia (unreg = kosong)
       mileage: z.number().optional(),            // km
       gred: z.string().optional(),               // gred lelong, cth "4.5B"
       enjin: z.string().optional(),
+      keadaan: z.string().optional(),            // cth Good, Like new
       warna: z.string().optional(),
       harga: z.number().optional(),              // RM. Kosong = "Tanya harga"
       status: z.enum(['ada', 'tempah', 'terjual']).default('ada'),

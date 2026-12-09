@@ -19,10 +19,10 @@ h2{font-size:1.35rem;margin:1.6em 0 .6em}
 .chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips a{display:block;background:#fff;border:1px solid var(--garis);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--teks)}
 .chips span{color:var(--lembut);font-size:.85rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;margin-bottom:40px}
 .kad{background:#fff;border:1px solid var(--garis);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit}
 .kad-img{position:relative;aspect-ratio:16/10;background:#dde3ea}
-.kad-img img{width:100%;height:100%;object-fit:cover}
+.kad-img img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .lencana{position:absolute;top:10px;left:10px;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--wa);color:#fff}
 .lencana.tempah{background:#e67e22}.lencana.terjual{background:var(--merah)}
 .kad-isi{padding:12px 14px}
@@ -33,7 +33,7 @@ h2{font-size:1.35rem;margin:1.6em 0 .6em}
 .crumb{font-size:.88rem;margin:16px 0 0;color:var(--lembut)}
 .nota{background:#fff4d6;border:1px solid #f0d58a;padding:8px 12px;border-radius:8px}
 .galeri{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 16px;max-width:1100px;margin:0 auto}
-.galeri img{flex:0 0 92%;max-width:860px;aspect-ratio:16/10;object-fit:cover;border-radius:12px;scroll-snap-align:center}
+.galeri img{flex:0 0 auto;width:auto;height:min(62vh,520px);border-radius:12px;scroll-snap-align:center}
 .dua{display:grid;gap:24px;margin-bottom:90px}
 @media(min-width:900px){.dua{grid-template-columns:1fr 300px}.cta{position:sticky;top:76px;align-self:start}.wa-lekat{display:none!important}}
 .spek{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--garis);border-radius:10px;overflow:hidden}
@@ -47,3 +47,5 @@ h2{font-size:1.35rem;margin:1.6em 0 .6em}
 .foot{background:var(--navy);color:#cfd8e3;padding:28px 0;margin-top:40px}
 .foot a{color:#fff}
 @media(max-width:560px){.nav a:not(.btn-wa){display:none}.logo{font-size:.95rem}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}}
+@media(max-width:560px){.kad-isi{padding:9px 10px}.kad-isi h3{font-size:.92rem}.meta{font-size:.8rem}.kad-img{aspect-ratio:4/3}}

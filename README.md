@@ -9,7 +9,7 @@ Laman statik (Astro) untuk jual kereta recon. Tiada server, tiada database. Pela
 1. Buat folder gambar `src/assets/kereta/<slug>/` dan letak foto (JPG terus dari telefon pun boleh; build akan resize dan tukar ke WebP).
 2. Salin `src/content/kereta/toyota-alphard-contoh.md` jadi `src/content/kereta/<slug>.md`, tukar maklumat dan senarai gambar.
 3. Kereta terjual: tukar `status: terjual` (kekal sebagai bukti jualan) atau padam fail.
-4. Padam dua fail `*-contoh.md` dan folder gambarnya sebelum lancar.
+4. Stok awal diimport dari laman lama (iqbalhakim.my) pada 9 Dis 2026.
 
 Medan `harga` boleh dikosongkan, laman akan tulis "Tanya harga".
 
