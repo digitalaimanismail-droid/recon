@@ -3,7 +3,7 @@ export default {
   name: 'Edaran Idaman Suri',
   tagline: 'Kereta recon pilihan di Alor Setar',
   description: 'Stok kereta recon di Alor Setar: Vellfire, Civic Type R FL5, Mercedes C200, Stepwagon, Voxy, Porsche Macan dan lagi. Lihat gambar, spesifikasi dan tanya terus melalui WhatsApp.',
-  url: 'https://contoh.com',          // TUKAR: domain sebenar
+  url: 'https://edaran-idaman-suri.pages.dev', // tukar ke domain sebenar bila ada
   lokasi: 'Alor Setar, Kedah',
   alamat: '',                          // TUKAR: alamat penuh kedai (untuk Google)
   syarikat: 'Edaran Idaman Suri Sdn Bhd',
